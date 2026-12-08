@@ -105,7 +105,7 @@ function Agent({ agent }: { agent: AgentDef }) {
         color="#888888"
         anchorX="center"
         anchorY="bottom"
-        font="https://fonts.gstatic.com/s/ibmplexmono/v19/-F63fjptAgt5VM-kVkqdyU8n1iIq131nj-otFQ.woff2"
+        font="/fonts/IBMPlexMono-Regular.ttf"
       >
         {agent.name}
       </Text>

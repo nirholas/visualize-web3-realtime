@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useCallback, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import ToolPageShell from '@/features/Tools/ToolPageShell';
 
 // ---------------------------------------------------------------------------
@@ -98,21 +98,17 @@ function ReagraphFallback() {
 // ---------------------------------------------------------------------------
 export default function ReagraphDemo() {
   const [walletCount, setWalletCount] = useState(80);
-  const [GraphCanvas, setGraphCanvas] = useState<React.ComponentType<any> | null>(null);
+  const [reagraph, setReagraph] = useState<typeof import('reagraph') | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     import('reagraph')
-      .then((mod) => setGraphCanvas(() => mod.GraphCanvas))
+      .then((mod) => setReagraph(mod))
       .catch(() => setLoadFailed(true));
   }, []);
 
   const nodes = useMemo(() => generateDemoNodes(walletCount), [walletCount]);
   const edges = useMemo(() => generateDemoEdges(nodes), [nodes]);
-
-  const regenerate = useCallback(() => {
-    setWalletCount((c) => c); // force remount by toggling key below
-  }, []);
 
   if (loadFailed) {
     return (
@@ -122,7 +118,7 @@ export default function ReagraphDemo() {
     );
   }
 
-  if (!GraphCanvas) {
+  if (!reagraph) {
     return (
       <ToolPageShell title="Reagraph" description="React WebGL graph" externalUrl="https://github.com/reaviz/reagraph">
         <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#888', fontSize: 12 }}>
@@ -131,6 +127,8 @@ export default function ReagraphDemo() {
       </ToolPageShell>
     );
   }
+
+  const { GraphCanvas, darkTheme } = reagraph;
 
   return (
     <ToolPageShell title="Reagraph" description="React WebGL graph" externalUrl="https://github.com/reaviz/reagraph">
@@ -198,7 +196,7 @@ export default function ReagraphDemo() {
           nodes={nodes}
           edges={edges}
           layoutType="forceDirected2d"
-          theme="dark"
+          theme={darkTheme}
           cameraMode="pan"
           labelType="auto"
         />

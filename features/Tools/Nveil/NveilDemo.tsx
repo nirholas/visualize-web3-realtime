@@ -100,7 +100,7 @@ function AxisLabels({ rows, cols }: { rows: number; cols: number }) {
         fontSize={0.2}
         color="#555"
         anchorX="center"
-        font="https://fonts.gstatic.com/s/ibmplexmono/v19/-F63fjptAgt5VM-kVkqdyU8n1iIq131nj-otFQ.woff2"
+        font="/fonts/IBMPlexMono-Regular.ttf"
       >
         Transaction Volume by Category
       </Text>
