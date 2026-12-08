@@ -31,7 +31,7 @@ async function loadReact() {
 
 export function PlaygroundPreview({ code, controls, onError }: PlaygroundPreviewProps) {
   const [Component, setComponent] = useState<React.ComponentType<Record<string, unknown>> | null>(null);
-  const debounceRef = useRef<ReturnType<typeof setTimeout>>();
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const prevCodeRef = useRef(code);
 
   // Compile user code and extract component

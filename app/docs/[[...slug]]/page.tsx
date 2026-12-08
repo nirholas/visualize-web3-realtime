@@ -7,7 +7,7 @@ import { docsContent } from '../content/registry';
 import { flattenNavItems, docsNavigation } from '../navigation';
 
 interface PageProps {
-  params: { slug?: string[] };
+  params: Promise<{ slug?: string[] }>;
 }
 
 export async function generateStaticParams() {
@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const slug = params.slug;
+  const { slug } = await params;
   if (!slug || slug.length === 0) {
     return {
       title: 'Documentation',
@@ -131,7 +131,7 @@ function DocsHomePage() {
 }
 
 export default async function DocPage({ params }: PageProps) {
-  const slug = params.slug;
+  const { slug } = await params;
 
   // Index page
   if (!slug || slug.length === 0) {

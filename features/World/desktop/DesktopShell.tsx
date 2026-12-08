@@ -69,7 +69,7 @@ export interface DesktopShellProps {
   onShareX: () => void;
   onShareLinkedIn: () => void;
   downloading: 'world' | 'snapshot' | null;
-  shareOverlayRef: React.RefObject<HTMLDivElement>;
+  shareOverlayRef: React.RefObject<HTMLDivElement | null>;
   userAddress: string;
   totalVolume: number;
 

@@ -5,15 +5,16 @@ import dynamic from "next/dynamic";
 import { posts } from "../posts";
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const post = posts.find((p) => p.slug === params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = posts.find((p) => p.slug === slug);
   if (!post) return {};
 
   return {
@@ -56,8 +57,9 @@ function formatDate(iso: string): string {
   });
 }
 
-export default function BlogPostPage({ params }: PageProps) {
-  const post = posts.find((p) => p.slug === params.slug);
+export default async function BlogPostPage({ params }: PageProps) {
+  const { slug } = await params;
+  const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
   const ContentComponent = contentComponents[post.slug];

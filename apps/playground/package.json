@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@react-three/drei": "^9.122.0",
-    "@react-three/fiber": "^8.18.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@web3viz/core": "*",
     "@web3viz/providers": "*",
     "@web3viz/react-graph": "*",
@@ -19,15 +19,15 @@
     "@web3viz/utils": "*",
     "framer-motion": "^11.0.0",
     "next": "^15.5.28",
-    "react": "^18.3.0",
-    "react-dom": "^18.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "three": "^0.169.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20.0.0",
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@types/three": "^0.169.0",
     "@web3viz/tailwind-config": "*",
     "@web3viz/tsconfig": "*",
