@@ -224,7 +224,7 @@ const TYPE_LABELS: Record<PluginType, string> = {
 
 function PluginCard({ plugin }: { plugin: PluginEntry }) {
   return (
-    <div className="group relative rounded-xl border border-white/10 bg-white/[0.03] p-5 transition-all hover:border-white/20 hover:bg-white/[0.06]">
+    <div className="group relative rounded-xl border border-white/10 bg-white/3 p-5 transition-all hover:border-white/20 hover:bg-white/6">
       <div className="flex items-start gap-3">
         <span className="text-2xl leading-none">{plugin.icon}</span>
         <div className="min-w-0 flex-1">
@@ -299,7 +299,7 @@ export default function PluginsPage() {
   return (
     <main className="min-h-screen bg-[#0a0a0f] text-white">
       {/* Header */}
-      <div className="border-b border-white/10 bg-white/[0.02]">
+      <div className="border-b border-white/10 bg-white/2">
         <div className="mx-auto max-w-5xl px-6 py-8">
           <nav className="flex flex-wrap gap-2 mb-3">
             {[
@@ -317,7 +317,7 @@ export default function PluginsPage() {
               <Link
                 key={href}
                 href={href}
-                className="text-xs text-white/40 hover:text-white/70 border border-white/10 rounded px-2.5 py-1 transition-colors"
+                className="text-xs text-white/40 hover:text-white/70 border border-white/10 rounded-sm px-2.5 py-1 transition-colors"
               >
                 {label}
               </Link>
@@ -362,7 +362,7 @@ export default function PluginsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search plugins..."
-            className="w-full sm:w-64 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-white/20 focus:outline-none"
+            className="w-full sm:w-64 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-white/20 focus:outline-hidden"
           />
 
           <span className="ml-auto text-sm text-white/30">
@@ -385,7 +385,7 @@ export default function PluginsPage() {
         )}
 
         {/* Create your own */}
-        <div className="mt-12 rounded-xl border border-white/10 bg-white/[0.02] p-6">
+        <div className="mt-12 rounded-xl border border-white/10 bg-white/2 p-6">
           <h2 className="text-lg font-semibold">Create Your Own Plugin</h2>
           <p className="mt-1 text-sm text-white/50">
             Scaffold a new plugin project with the CLI and publish to npm for the community.

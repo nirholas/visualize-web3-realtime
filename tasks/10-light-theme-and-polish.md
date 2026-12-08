@@ -133,7 +133,7 @@ Create a clean loading screen matching Giza:
 ## Files to Modify
 - `app/globals.css` — Full style reset and base styles
 - `app/layout.tsx` — Remove dark mode, ensure font links
-- `tailwind.config.ts` — Update theme if needed
+- `app/globals.css` (`@theme` block): update theme tokens if needed
 - ALL component files — Typography, color, spacing audit
 - `features/World/LoadingScreen.tsx` — **NEW** loading spinner
 - `app/world/page.tsx` — Add loading state

@@ -58,7 +58,7 @@ Monorepo (Turborepo + npm workspaces)
 | Three.js + @react-three/fiber | 3D WebGL rendering |
 | d3-force | Force-directed graph simulation physics |
 | framer-motion | UI animations |
-| Tailwind CSS 3.4 | Utility-first CSS framework |
+| Tailwind CSS 4 | Utility-first CSS framework (CSS-first config via `@theme`) |
 | Turborepo | Monorepo task orchestration |
 | TypeScript 5.5 | Static typing |
 | WebSocket | Real-time data streaming |
@@ -133,9 +133,9 @@ ForceGraph / AgentForceGraph (Three.js 3D rendering)
 | `@types/node` | ^20.14.0 | Node.js type definitions |
 | `@types/react` / `@types/react-dom` | ^18.3.0 | React type definitions |
 | `@types/three` | ^0.169.0 | Three.js type definitions |
-| `autoprefixer` | ^10.4.0 | PostCSS plugin for vendor prefixes |
+| `@tailwindcss/postcss` | ^4.3.5 | Tailwind CSS v4 PostCSS plugin (vendor prefixing is built in) |
 | `postcss` | ^8.4.0 | CSS transformation tool |
-| `tailwindcss` | ^3.4.0 | Utility-first CSS framework |
+| `tailwindcss` | ^4.3.5 | Utility-first CSS framework |
 | `turbo` | ^2.0.0 | Monorepo build system |
 | `typescript` | ^5.5.0 | TypeScript compiler |
 
@@ -239,41 +239,36 @@ Without `transpilePackages`, Next.js wouldn't compile the TypeScript in `package
 
 ### `postcss.config.js`
 
-**Purpose:** PostCSS plugin pipeline. Processes CSS through Tailwind and Autoprefixer.
+**Purpose:** PostCSS plugin pipeline. Tailwind CSS v4 runs as a single PostCSS plugin that also handles vendor prefixing, so Autoprefixer is no longer needed.
 
 ```js
 module.exports = {
   plugins: {
-    tailwindcss: {},    // Process @tailwind directives, utility classes
-    autoprefixer: {},   // Add vendor prefixes (-webkit-, -moz-, etc.)
+    '@tailwindcss/postcss': {},
   },
 };
 ```
 
 ---
 
-### `tailwind.config.ts`
+### Tailwind configuration (`app/globals.css`)
 
-**Purpose:** Tailwind CSS configuration for the main app.
+**Purpose:** Tailwind CSS v4 is configured in CSS, at the top of `app/globals.css`. There is no `tailwind.config.ts`.
 
-```ts
-const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",         // Scan app/ for class usage
-    "./features/**/*.{ts,tsx}",    // Scan features/ for class usage
-  ],
-  theme: {
-    extend: {
-      fontFamily: {
-        mono: ['"IBM Plex Mono"', 'monospace'],  // Custom monospace font
-      },
-    },
-  },
-  plugins: [],  // No Tailwind plugins
-};
+```css
+@import 'tailwindcss' source(none);
+
+@source '../app';       /* Scan app/ for class usage */
+@source '../features';  /* Scan features/ for class usage */
+
+@theme {
+  --font-mono: 'IBM Plex Mono', monospace;            /* font-mono */
+  --animate-fade-slide-in: fadeSlideIn 0.3s ease-out both; /* animate-fade-slide-in */
+  @keyframes fadeSlideIn { /* ... */ }
+}
 ```
 
-Only `app/` and `features/` are scanned for classes. The `packages/` directory uses inline styles, not Tailwind utilities.
+`source(none)` turns off automatic source detection, so only `app/` and `features/` are scanned for classes. The `packages/` directory uses inline styles, not Tailwind utilities.
 
 ---
 
@@ -1930,19 +1925,12 @@ export function shareOnLinkedIn(url: string): void {
 
 ## 10. packages/tailwind-config & packages/tsconfig
 
-### `packages/tailwind-config/tailwind.config.ts`
+### `packages/tailwind-config/theme.css`
 
-Shared Tailwind config for monorepo packages that use Tailwind:
-```ts
-const config: Config = {
-  content: ['./src/**/*.{ts,tsx}'],
-  theme: {
-    extend: {
-      fontFamily: { mono: ['"IBM Plex Mono"', 'monospace'] },
-    },
-  },
-  plugins: [],
-};
+Shared Tailwind CSS v4 design tokens (`w3v-*` colors, radii, shadows, animations, and the mono and sans fonts) as a `@theme` block. Import it after Tailwind:
+```css
+@import 'tailwindcss';
+@import '@web3viz/tailwind-config/theme.css';
 ```
 
 ### `packages/tsconfig/base.json` — Base TypeScript Config
@@ -2958,13 +2946,15 @@ const nextConfig = {
 module.exports = nextConfig;
 ```
 
-### `apps/playground/tailwind.config.ts`
+### Playground Tailwind configuration (`apps/playground/app/globals.css`)
 
-```ts
-const config: Config = {
-  content: ['./app/**/*.{ts,tsx}'],
-  presets: [require('@web3viz/tailwind-config')],  // Uses shared Tailwind config
-};
+```css
+@import 'tailwindcss' source(none);
+@import '@web3viz/tailwind-config/theme.css';  /* Shared design tokens */
+
+@source '../app';
+@source '../components';
+@source '../../../packages/ui/src';
 ```
 
 ---
@@ -3002,8 +2992,8 @@ SQLite shared memory and write-ahead log files. Created automatically by SQLite 
 | 2 | `tsconfig.json` | 32 | TypeScript configuration |
 | 3 | `turbo.json` | 22 | Turborepo pipeline |
 | 4 | `next.config.js` | 12 | Next.js configuration |
-| 5 | `postcss.config.js` | 6 | PostCSS plugins |
-| 6 | `tailwind.config.ts` | 15 | Tailwind CSS config |
+| 5 | `postcss.config.js` | 5 | PostCSS plugins |
+| 6 | `app/globals.css` | - | Global styles and Tailwind CSS config |
 | 7 | `.env.example` | 17 | Environment template |
 | 8 | `next-env.d.ts` | 6 | Next.js type references |
 | 9 | `app/layout.tsx` | 41 | Root HTML layout |

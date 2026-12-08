@@ -13,7 +13,7 @@ export function HeroSection() {
       <PopOutElement delay={0.1} from="bottom" distance={40}>
         <h1 className="relative z-10 max-w-4xl text-5xl font-semibold leading-tight tracking-tight text-white sm:text-7xl">
           See your data{' '}
-          <span className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
             swarm.
           </span>
         </h1>

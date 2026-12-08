@@ -23,7 +23,7 @@ function StateData() {
         ].map((line, i) => (
           <div
             key={i}
-            className="truncate rounded bg-slate-800/60 px-3 py-1.5 text-slate-400"
+            className="truncate rounded-sm bg-slate-800/60 px-3 py-1.5 text-slate-400"
             style={{ animationDelay: `${i * 120}ms` }}
           >
             {line}
@@ -102,7 +102,7 @@ function StateInteractivity() {
         />
 
         {/* Central node */}
-        <div className="relative h-16 w-16 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 shadow-[0_0_40px_rgba(99,102,241,0.5)]" />
+        <div className="relative h-16 w-16 rounded-full bg-linear-to-br from-indigo-500 to-purple-600 shadow-[0_0_40px_rgba(99,102,241,0.5)]" />
 
         {/* Fake cursor */}
         <svg
@@ -138,7 +138,7 @@ export function DashboardMockup({ scrollProgress }: DashboardMockupProps) {
   const stateIndex = useTransform(scrollProgress, [0, 0.33, 0.34, 0.66, 0.67, 1], [0, 0, 1, 1, 2, 2])
 
   return (
-    <div className="relative mx-auto aspect-[16/10] w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-950/80 shadow-2xl shadow-indigo-500/5 backdrop-blur-xl">
+    <div className="relative mx-auto aspect-16/10 w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-950/80 shadow-2xl shadow-indigo-500/5 backdrop-blur-xl">
       {/* Title bar */}
       <div className="flex items-center gap-2 border-b border-slate-800/60 px-4 py-2.5">
         <div className="h-2.5 w-2.5 rounded-full bg-red-500/60" />

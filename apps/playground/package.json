@@ -24,15 +24,15 @@
     "three": "^0.169.0"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20.0.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
     "@types/three": "^0.169.0",
     "@web3viz/tailwind-config": "*",
     "@web3viz/tsconfig": "*",
-    "autoprefixer": "^10.4.0",
     "postcss": "^8.5.23",
-    "tailwindcss": "^3.4.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.5.0"
   }
 }

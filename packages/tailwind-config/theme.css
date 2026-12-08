@@ -1,0 +1,73 @@
+/* Shared swarming design tokens for Tailwind CSS v4. Import after tailwindcss:
+   @import 'tailwindcss';
+   @import '@web3viz/tailwind-config/theme.css'; */
+@theme {
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --color-w3v-bg: var(--w3v-bg, #0a0a12);
+  --color-w3v-fg: var(--w3v-fg, #d8d8e8);
+  --color-w3v-muted: var(--w3v-muted, #8888a8);
+  --color-w3v-border: var(--w3v-border, rgba(140, 140, 200, 0.1));
+  --color-w3v-surface: var(--w3v-surface, rgba(140, 140, 200, 0.05));
+  --color-w3v-accent: var(--w3v-accent, #818cf8);
+  --color-w3v-launches: var(--w3v-launches, #a78bfa);
+  --color-w3v-agent-launches: var(--w3v-agent-launches, #f472b6);
+  --color-w3v-trades: var(--w3v-trades, #60a5fa);
+  --color-w3v-claims-wallet: var(--w3v-claims-wallet, #fbbf24);
+  --color-w3v-claims-github: var(--w3v-claims-github, #34d399);
+  --color-w3v-claims-first: var(--w3v-claims-first, #f87171);
+  --color-w3v-success: var(--w3v-success, #22c55e);
+  --color-w3v-error: var(--w3v-error, #ef4444);
+  --color-w3v-warning: var(--w3v-warning, #f59e0b);
+
+  --radius-w3v-sm: 4px;
+  --radius-w3v-md: 6px;
+  --radius-w3v-lg: 8px;
+  --radius-w3v-xl: 12px;
+  --radius-w3v-full: 9999px;
+
+  --shadow-w3v-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-w3v-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-w3v-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-w3v-xl: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+  --animate-w3v-pulse: w3v-pulse 2s ease-in-out infinite;
+  --animate-w3v-spin: w3v-spin 1s linear infinite;
+  --animate-w3v-slide-in: w3v-slide-in 0.25s ease-out;
+  --animate-w3v-fade-in: w3v-fade-in 0.2s ease-out;
+
+  @keyframes w3v-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+  @keyframes w3v-spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes w3v-slide-in {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+  @keyframes w3v-fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}

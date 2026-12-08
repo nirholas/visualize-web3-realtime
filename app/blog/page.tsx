@@ -11,7 +11,7 @@ function formatDate(iso: string): string {
 
 export default function BlogIndex() {
   return (
-    <main className="min-h-screen bg-[#0a0a12] text-[#d8d8e8] px-6 py-16 font-[family-name:var(--font-ibm-plex-mono)]">
+    <main className="min-h-screen bg-[#0a0a12] text-[#d8d8e8] px-6 py-16 font-(family-name:--font-ibm-plex-mono)">
       <div className="max-w-4xl mx-auto">
         <header className="mb-16">
           <nav className="flex flex-wrap gap-3 mb-8 text-xs">
@@ -30,7 +30,7 @@ export default function BlogIndex() {
               <Link
                 key={href}
                 href={href}
-                className="text-[#6a6a8a] hover:text-white border border-[#1e1e2e] rounded px-3 py-1.5 transition-colors"
+                className="text-[#6a6a8a] hover:text-white border border-[#1e1e2e] rounded-sm px-3 py-1.5 transition-colors"
               >
                 {label}
               </Link>

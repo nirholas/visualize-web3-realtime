@@ -143,7 +143,7 @@ export default function PlaygroundPage() {
               <Link
                 key={href}
                 href={href}
-                className="text-[10px] text-slate-500 hover:text-slate-200 border border-white/10 rounded px-2 py-1 transition-colors"
+                className="text-[10px] text-slate-500 hover:text-slate-200 border border-white/10 rounded-sm px-2 py-1 transition-colors"
               >
                 {label}
               </Link>

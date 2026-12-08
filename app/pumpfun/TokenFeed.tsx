@@ -21,9 +21,9 @@ export function TokenFeed({ tokens, darkMode = true }: TokenFeedProps) {
 
   const panelBg = darkMode
     ? 'bg-white/5 border-white/10 shadow-black/30'
-    : 'bg-black/[0.03] border-black/10 shadow-black/5';
+    : 'bg-black/3 border-black/10 shadow-black/5';
   const heading = darkMode ? 'text-white/40' : 'text-black/40';
-  const rowBg = darkMode ? 'bg-white/5 hover:bg-white/10' : 'bg-black/[0.03] hover:bg-black/[0.06]';
+  const rowBg = darkMode ? 'bg-white/5 hover:bg-white/10' : 'bg-black/3 hover:bg-black/6';
   const rowText = darkMode ? 'text-white/80' : 'text-black/70';
   const accent = darkMode ? 'text-emerald-300' : 'text-emerald-600';
   const muted = darkMode ? 'text-white/30' : 'text-black/30';
@@ -48,7 +48,7 @@ export function TokenFeed({ tokens, darkMode = true }: TokenFeedProps) {
             className={
               `flex items-center gap-2 px-3 py-2 rounded-lg ` +
               `transition-colors ` +
-              `animate-[fadeSlideIn_0.3s_ease-out_both] ` +
+              `animate-fade-slide-in ` +
               `${rowBg}`
             }
             style={{ animationDelay: `${i * 60}ms` }}

@@ -56,23 +56,23 @@ export default function PlaygroundPage() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 border-b border-[var(--w3v-border)]">
+      <header className="flex items-center justify-between px-6 py-4 border-b border-(--w3v-border)">
         <div>
           <h1 className="text-lg font-bold tracking-tight">@web3viz/playground</h1>
-          <p className="text-xs text-[var(--w3v-text-muted)] mt-0.5">
+          <p className="text-xs text-(--w3v-text-muted) mt-0.5">
             Interactive SDK demo with mock data
           </p>
         </div>
         <button
           onClick={togglePause}
-          className="px-4 py-1.5 text-xs font-medium rounded border border-[var(--w3v-border)] hover:border-[var(--w3v-accent)] transition-colors"
+          className="px-4 py-1.5 text-xs font-medium rounded-sm border border-(--w3v-border) hover:border-(--w3v-accent) transition-colors"
         >
           {running ? '\u23F8 Pause' : '\u25B6 Resume'}
         </button>
       </header>
 
       {/* Stats bar */}
-      <div className="flex gap-6 px-6 py-3 text-xs border-b border-[var(--w3v-border)]">
+      <div className="flex gap-6 px-6 py-3 text-xs border-b border-(--w3v-border)">
         <span>
           Tokens: <strong>{stats.tokens}</strong>
         </span>
@@ -97,16 +97,16 @@ export default function PlaygroundPage() {
         </div>
 
         {/* Live feed */}
-        <aside className="w-80 border-l border-[var(--w3v-border)] overflow-y-auto">
-          <div className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-[var(--w3v-text-muted)] border-b border-[var(--w3v-border)]">
+        <aside className="w-80 border-l border-(--w3v-border) overflow-y-auto">
+          <div className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-(--w3v-text-muted) border-b border-(--w3v-border)">
             Live Feed
           </div>
-          <div className="divide-y divide-[var(--w3v-border)]">
+          <div className="divide-y divide-(--w3v-border)">
             {events.slice(0, 50).map((event, i) => (
               <EventCard key={`${event.type}-${i}`} event={event} />
             ))}
             {events.length === 0 && (
-              <div className="p-4 text-xs text-[var(--w3v-text-muted)]">
+              <div className="p-4 text-xs text-(--w3v-text-muted)">
                 Waiting for events…
               </div>
             )}
@@ -141,14 +141,14 @@ function EventCard({ event }: { event: RawEvent }) {
         <div className="font-medium truncate">
           {(data.symbol as string) || (data.name as string) || event.type}
         </div>
-        <div className="text-[var(--w3v-text-muted)] truncate">
+        <div className="text-(--w3v-text-muted) truncate">
           {truncateAddress(
             (data.creatorAddress as string) || (data.traderAddress as string) || (data.claimer as string) || '',
             6,
           )}
         </div>
       </div>
-      <span className="text-[var(--w3v-text-muted)] whitespace-nowrap">
+      <span className="text-(--w3v-text-muted) whitespace-nowrap">
         {config?.label || event.type}
       </span>
     </div>

@@ -14,7 +14,7 @@ export function BenchmarkChart({
       <div className="space-y-4">
         {data.map((item, index) => (
           <div key={item.label} className="flex items-center gap-4">
-            <span className="text-sm text-[#8888a8] w-32 shrink-0 text-right font-[family-name:var(--font-ibm-plex-mono)]">
+            <span className="text-sm text-[#8888a8] w-32 shrink-0 text-right font-(family-name:--font-ibm-plex-mono)">
               {item.label}
             </span>
             <div className="flex-1 h-8 bg-[#0a0a12] rounded-md overflow-hidden relative">
@@ -29,7 +29,7 @@ export function BenchmarkChart({
                   ease: "easeOut",
                 }}
               />
-              <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[#d8d8e8] font-[family-name:var(--font-ibm-plex-mono)]">
+              <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[#d8d8e8] font-(family-name:--font-ibm-plex-mono)">
                 {item.value}
                 {item.unit ?? ""}
               </span>

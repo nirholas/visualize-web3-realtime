@@ -110,14 +110,14 @@
 
 ```json
 "devDependencies": {
+  "@tailwindcss/postcss": "^4.3.5",
   "@types/d3-force": "^3.0.10",
   "@types/node": "^20.14.0",
   "@types/react": "^18.3.0",
   "@types/react-dom": "^18.3.0",
   "@types/three": "^0.169.0",
-  "autoprefixer": "^10.4.0",
   "postcss": "^8.4.0",
-  "tailwindcss": "^3.4.0",
+  "tailwindcss": "^4.3.5",
   "turbo": "^2.0.0",
   "typescript": "^5.5.0"
 }
@@ -125,14 +125,14 @@
 
 | Dependency | Version Range | Purpose |
 |------------|---------------|---------|
+| `@tailwindcss/postcss` | `^4.3.5` | The Tailwind CSS v4 PostCSS plugin. Compiles `@import 'tailwindcss'`, `@theme` and `@source`, and adds vendor prefixes itself, so Autoprefixer is not needed. |
 | `@types/d3-force` | `^3.0.10` | TypeScript type definitions for the `d3-force` library. Provides type safety for simulation, force, and node/link interfaces. |
 | `@types/node` | `^20.14.0` | TypeScript type definitions for Node.js built-in modules (`fs`, `path`, `process`, etc.). Required for server-side code and build tooling. |
 | `@types/react` | `^18.3.0` | TypeScript type definitions for React. Provides types for hooks, components, events, and JSX intrinsic elements. Must match the installed `react` major version. |
 | `@types/react-dom` | `^18.3.0` | TypeScript type definitions for ReactDOM. Provides types for DOM-specific rendering APIs. Must match the installed `react-dom` major version. |
 | `@types/three` | `^0.169.0` | TypeScript type definitions for Three.js. Provides types for all Three.js classes, interfaces, and constants. Must match the installed `three` version. |
-| `autoprefixer` | `^10.4.0` | PostCSS plugin that automatically adds vendor prefixes (e.g., `-webkit-`, `-moz-`) to CSS rules based on browser compatibility data from [Can I Use](https://caniuse.com/). Ensures cross-browser CSS compatibility. |
-| `postcss` | `^8.4.0` | CSS transformation framework. Serves as the plugin runner for Tailwind CSS and Autoprefixer. Processes CSS through a pipeline of plugins during the build step. |
-| `tailwindcss` | `^3.4.0` | Utility-first CSS framework. Scans source files for class usage and generates only the CSS utilities that are actually used, resulting in minimal production CSS bundles. Version 3.4 includes improved performance and new utility classes. |
+| `postcss` | `^8.4.0` | CSS transformation framework. Serves as the plugin runner for Tailwind CSS. Processes CSS through a pipeline of plugins during the build step. |
+| `tailwindcss` | `^4.3.5` | Utility-first CSS framework. Scans source files for class usage and generates only the CSS utilities that are actually used, resulting in minimal production CSS bundles. Version 4 is configured in CSS (`@theme`, `@source`) instead of a `tailwind.config` file. |
 | `turbo` | `^2.0.0` | Turborepo monorepo build orchestrator. Provides intelligent caching, parallel task execution, and dependency-aware task ordering. Version 2.0 includes improved caching and the new `tasks` configuration schema. |
 | `typescript` | `^5.5.0` | TypeScript compiler and language service. Provides static type checking, IDE support, and transpilation. Version 5.5 includes inferred type predicates and other language improvements. |
 

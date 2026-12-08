@@ -10,7 +10,7 @@ import { PopOutElement } from './PopOutElement'
 function Badge({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <div
-      className={`rounded-full border border-slate-700/80 bg-slate-900/90 px-3 py-1 font-mono text-xs text-slate-300 shadow-lg backdrop-blur ${className}`}
+      className={`rounded-full border border-slate-700/80 bg-slate-900/90 px-3 py-1 font-mono text-xs text-slate-300 shadow-lg backdrop-blur-sm ${className}`}
     >
       {children}
     </div>
@@ -20,7 +20,7 @@ function Badge({ children, className = '' }: { children: React.ReactNode; classN
 function Tooltip({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <div
-      className={`rounded-lg border border-slate-700/60 bg-slate-900/90 px-3 py-1.5 font-mono text-[11px] text-indigo-300 shadow-lg backdrop-blur ${className}`}
+      className={`rounded-lg border border-slate-700/60 bg-slate-900/90 px-3 py-1.5 font-mono text-[11px] text-indigo-300 shadow-lg backdrop-blur-sm ${className}`}
     >
       {children}
     </div>

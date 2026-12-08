@@ -63,7 +63,7 @@ export default function BlogPostPage({ params }: PageProps) {
   const ContentComponent = contentComponents[post.slug];
 
   return (
-    <main className="min-h-screen bg-[#0a0a12] text-[#d8d8e8] px-6 py-16 font-[family-name:var(--font-ibm-plex-mono)]">
+    <main className="min-h-screen bg-[#0a0a12] text-[#d8d8e8] px-6 py-16 font-(family-name:--font-ibm-plex-mono)">
       <article className="max-w-3xl mx-auto">
         <Link
           href="/blog"
