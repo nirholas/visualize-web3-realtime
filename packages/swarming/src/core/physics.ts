@@ -1,3 +1,4 @@
+/// <reference path="../../../../types/d3-force-3d.d.ts" />
 /**
  * Physics simulation engine powered by d3-force-3d.
  *
