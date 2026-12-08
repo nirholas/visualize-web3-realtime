@@ -18,6 +18,7 @@ export default defineConfig({
     include: [
       'packages/*/src/**/*.test.{ts,tsx}',
       'features/**/*.test.{ts,tsx}',
+      'app/**/*.test.{ts,tsx}',
     ],
     coverage: {
       provider: 'v8',

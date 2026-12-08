@@ -1,51 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import { highlightSyntax } from './highlight';
 
 interface CodeBlockProps {
   code: string;
   language?: string;
   filename?: string;
   showLineNumbers?: boolean;
-}
-
-function highlightSyntax(code: string, language: string): string {
-  let html = code
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-
-  if (language === 'bash' || language === 'sh') {
-    html = html
-      .replace(/(#.*$)/gm, '<span style="color:#6b7280">$1</span>')
-      .replace(/^(\s*)(npm|npx|yarn|pnpm|cd|mkdir|git)\b/gm, '$1<span style="color:#c084fc">$2</span>');
-    return html;
-  }
-
-  // Comments
-  html = html.replace(/(\/\/.*$)/gm, '<span style="color:#6b7280">$1</span>');
-  html = html.replace(/(\/\*[\s\S]*?\*\/)/g, '<span style="color:#6b7280">$1</span>');
-
-  // Strings
-  html = html.replace(/(&apos;[^&apos;]*&apos;|`[^`]*`)/g, '<span style="color:#a5d6a7">$1</span>');
-  html = html.replace(/(&#39;.*?&#39;)/g, '<span style="color:#a5d6a7">$1</span>');
-  html = html.replace(/("(?:[^"\\]|\\.)*?")/g, '<span style="color:#a5d6a7">$1</span>');
-  html = html.replace(/('(?:[^'\\]|\\.)*?')/g, '<span style="color:#a5d6a7">$1</span>');
-
-  // Keywords
-  const keywords = /\b(import|export|from|const|let|var|function|return|if|else|for|while|class|extends|new|this|typeof|interface|type|async|await|default|switch|case|break|try|catch|throw|null|undefined|true|false)\b/g;
-  html = html.replace(keywords, '<span style="color:#c084fc">$1</span>');
-
-  // JSX tags
-  html = html.replace(/(&lt;\/?)([\w.]+)/g, '$1<span style="color:#7dd3fc">$2</span>');
-
-  // Numbers
-  html = html.replace(/\b(\d+\.?\d*)\b/g, '<span style="color:#fbbf24">$1</span>');
-
-  // Types after colon
-  html = html.replace(/(:\s*)([\w<>\[\]|&]+)/g, '$1<span style="color:#67e8f9">$2</span>');
-
-  return html;
 }
 
 export function CodeBlock({ code, language = 'typescript', filename, showLineNumbers = false }: CodeBlockProps) {
