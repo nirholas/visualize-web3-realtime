@@ -6,10 +6,14 @@
 // Communicates with the WebView via postMessage for node selection events.
 // ============================================================================
 
-import React, { useRef, useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { View, type ViewStyle } from 'react-native';
 import type { TopToken, TraderEdge } from '@web3viz/core';
 import type { ThemeColors, PerformanceConfig } from './types';
+import { loadWebView, type WebViewHandle } from './optional-modules';
+
+// Resolved once: the module either is installed or is not.
+const WebView = loadWebView();
 
 interface WebViewFallbackProps {
   topTokens: TopToken[];
@@ -23,24 +27,6 @@ interface WebViewFallbackProps {
   onReady?: () => void;
 }
 
-/** Try to dynamically import react-native-webview */
-function tryGetWebView(): React.ComponentType<{
-  ref?: React.Ref<unknown>;
-  style?: ViewStyle;
-  source: { html: string } | { uri: string };
-  originWhitelist?: string[];
-  javaScriptEnabled?: boolean;
-  onMessage?: (event: { nativeEvent: { data: string } }) => void;
-  onLoad?: () => void;
-  injectedJavaScript?: string;
-}> | null {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    return require('react-native-webview').default;
-  } catch {
-    return null;
-  }
-}
 
 /** Generate inline HTML with a Canvas 2D force graph renderer */
 function generateInlineHtml(
@@ -68,7 +54,7 @@ function generateInlineHtml(
   function resize() {
     canvas.width = window.innerWidth * dpr;
     canvas.height = window.innerHeight * dpr;
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
   window.addEventListener('resize', resize);
@@ -116,11 +102,12 @@ function generateInlineHtml(
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
     // Edges
+    const byId = new Map(nodes.map(n => [n.id, n]));
     ctx.strokeStyle = '${themeColors.edgeColor}';
     ctx.lineWidth = 1;
     for (const e of edges) {
-      const src = nodes.find(n => n.id === e.source);
-      const tgt = nodes.find(n => n.id === e.target);
+      const src = byId.get(e.source);
+      const tgt = byId.get(e.target);
       if (!src || !tgt) continue;
       ctx.beginPath();
       ctx.moveTo(src.x, src.y);
@@ -161,7 +148,11 @@ function generateInlineHtml(
     try {
       const msg = JSON.parse(e.data);
       if (msg.type === 'update') {
-        if (msg.nodes) nodes = msg.nodes;
+        // Keep the positions of nodes the page already laid out.
+        if (msg.nodes) {
+          const prev = new Map(nodes.map(n => [n.id, n]));
+          nodes = msg.nodes.map(n => Object.assign(prev.get(n.id) || {}, n));
+        }
         if (msg.edges) edges = msg.edges;
       }
     } catch {}
@@ -174,6 +165,47 @@ function generateInlineHtml(
 </html>`;
 }
 
+interface PageNode {
+  id: string;
+  label: string;
+  isHub: boolean;
+}
+
+interface PageEdge {
+  source: string;
+  target: string;
+}
+
+/**
+ * The graph the inline page draws: one hub per token, then one node per
+ * trader (up to maxNodes in total), each trader linked to the token it traded.
+ * Hubs come first so a tapped index lines up with topTokens.
+ */
+export function buildPageGraph(
+  topTokens: TopToken[],
+  traderEdges: TraderEdge[],
+  maxNodes: number,
+): { nodes: PageNode[]; edges: PageEdge[] } {
+  const nodes: PageNode[] = topTokens.map((t) => ({ id: t.tokenAddress, label: t.symbol, isHub: true }));
+  const hubs = new Set(nodes.map((n) => n.id));
+  const traders = new Set<string>();
+  const edges: PageEdge[] = [];
+  for (const e of traderEdges) {
+    if (!hubs.has(e.tokenAddress)) continue;
+    if (!traders.has(e.trader)) {
+      if (nodes.length >= maxNodes) continue;
+      traders.add(e.trader);
+      nodes.push({ id: e.trader, label: e.trader.slice(0, 6), isHub: false });
+    }
+    edges.push({ source: e.trader, target: e.tokenAddress });
+  }
+  return { nodes, edges };
+}
+
+function updateScriptFor(graph: { nodes: PageNode[]; edges: PageEdge[] }): string {
+  return `window.postMessage(${JSON.stringify(JSON.stringify({ type: 'update', ...graph }))}, '*'); true;`;
+}
+
 export function WebViewFallback({
   topTokens,
   traderEdges,
@@ -184,38 +216,51 @@ export function WebViewFallback({
   onNodeTap,
   onReady,
 }: WebViewFallbackProps) {
-  const webViewRef = useRef<unknown>(null);
-  const WebView = tryGetWebView();
+  const webViewRef = useRef<WebViewHandle>(null);
+  const loadedRef = useRef(false);
+  const readyRef = useRef(false);
 
   const html = useMemo(
     () => generateInlineHtml(themeColors, performanceConfig),
     [themeColors, performanceConfig],
   );
 
+  const updateScript = useMemo(
+    () => updateScriptFor(buildPageGraph(topTokens, traderEdges, performanceConfig.maxNodes)),
+    [topTokens, traderEdges, performanceConfig.maxNodes],
+  );
+  // The page only runs injectedJavaScript once, on load. Later data is pushed in.
+  const latestScript = useRef(updateScript);
+  useEffect(() => {
+    latestScript.current = updateScript;
+    if (loadedRef.current) webViewRef.current?.injectJavaScript(updateScript);
+  }, [updateScript]);
+
+  const markReady = useCallback(() => {
+    if (readyRef.current) return;
+    readyRef.current = true;
+    onReady?.();
+  }, [onReady]);
+
+  const handleLoad = useCallback(() => {
+    loadedRef.current = true;
+    webViewRef.current?.injectJavaScript(latestScript.current);
+    markReady();
+  }, [markReady]);
+
   const handleMessage = useCallback(
     (event: { nativeEvent: { data: string } }) => {
+      let msg: { type?: string; index?: number };
       try {
-        const msg = JSON.parse(event.nativeEvent.data);
-        if (msg.type === 'nodeTap') onNodeTap?.(msg.index);
-        if (msg.type === 'ready') onReady?.();
-      } catch { /* ignore */ }
+        msg = JSON.parse(event.nativeEvent.data);
+      } catch {
+        return; // not one of our messages
+      }
+      if (msg.type === 'nodeTap' && typeof msg.index === 'number') onNodeTap?.(msg.index);
+      if (msg.type === 'ready') markReady();
     },
-    [onNodeTap, onReady],
+    [onNodeTap, markReady],
   );
-
-  // Convert topTokens/traderEdges to lightweight node/edge format for the WebView
-  const updateScript = useMemo(() => {
-    const nodes = topTokens.map((t) => ({
-      id: t.tokenAddress,
-      label: t.symbol,
-      isHub: true,
-    }));
-    const edges = traderEdges.map((e) => ({
-      source: typeof e.source === 'string' ? e.source : (e.source as { tokenAddress?: string })?.tokenAddress ?? '',
-      target: typeof e.target === 'string' ? e.target : (e.target as { tokenAddress?: string })?.tokenAddress ?? '',
-    }));
-    return `window.postMessage(${JSON.stringify(JSON.stringify({ type: 'update', nodes, edges }))}, '*'); true;`;
-  }, [topTokens, traderEdges]);
 
   if (!WebView) {
     return (
@@ -233,7 +278,7 @@ export function WebViewFallback({
       originWhitelist={['*']}
       javaScriptEnabled
       onMessage={handleMessage}
-      onLoad={onReady}
+      onLoad={handleLoad}
       injectedJavaScript={updateScript}
     />
   );

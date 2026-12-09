@@ -5,31 +5,11 @@
 // visualization can display the last known state when offline.
 // ============================================================================
 
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { TopToken, TraderEdge } from '@web3viz/core';
+import { loadStorage } from '../optional-modules';
 
 const CACHE_KEY = '@swarming/offline-cache';
-
-/** Minimal AsyncStorage-like interface */
-interface StorageLike {
-  getItem(key: string): Promise<string | null>;
-  setItem(key: string, value: string): Promise<void>;
-}
-
-function tryGetStorage(): StorageLike | null {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { AsyncStorage } = require('react-native');
-    return AsyncStorage;
-  } catch {
-    try {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      return require('@react-native-async-storage/async-storage').default;
-    } catch {
-      return null;
-    }
-  }
-}
 
 interface CachedData {
   topTokens: TopToken[];
@@ -37,43 +17,74 @@ interface CachedData {
   timestamp: number;
 }
 
+/** Live data can arrive several times a second; write the cache at most this often. */
+const PERSIST_INTERVAL_MS = 2000;
+
+function writeCache(data: CachedData | null): void {
+  const storage = loadStorage();
+  if (!storage || !data) return;
+  storage.setItem(CACHE_KEY, JSON.stringify(data)).catch(() => {});
+}
+
 export function useOfflineCache(
   topTokens: TopToken[],
   traderEdges: TraderEdge[],
   enabled: boolean,
 ): { cachedTokens: TopToken[]; cachedEdges: TraderEdge[] } {
-  const cachedRef = useRef<CachedData | null>(null);
+  // State, not a ref: a cache that loads after the first render must re-render to show.
+  const [cached, setCached] = useState<CachedData | null>(null);
 
   // Load cache on mount
   useEffect(() => {
     if (!enabled) return;
-    const storage = tryGetStorage();
+    const storage = loadStorage();
     if (!storage) return;
+    let active = true;
 
-    storage.getItem(CACHE_KEY).then((raw) => {
-      if (raw) {
+    storage
+      .getItem(CACHE_KEY)
+      .then((raw) => {
+        if (!active || !raw) return;
         try {
-          cachedRef.current = JSON.parse(raw);
-        } catch { /* ignore corrupt cache */ }
-      }
-    }).catch(() => {});
+          setCached(JSON.parse(raw) as CachedData);
+        } catch {
+          // A corrupt cache is the same as no cache.
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, [enabled]);
 
-  // Persist when data changes
-  const persist = useCallback(() => {
-    if (!enabled || topTokens.length === 0) return;
-    const storage = tryGetStorage();
-    if (!storage) return;
+  // Persist the latest live data at most once per interval. A trailing write
+  // (not a debounce) so a feed that never pauses still gets cached.
+  const latestRef = useRef<CachedData | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-    const data: CachedData = { topTokens, traderEdges, timestamp: Date.now() };
-    cachedRef.current = data;
-    storage.setItem(CACHE_KEY, JSON.stringify(data)).catch(() => {});
+  useEffect(() => {
+    if (!enabled || topTokens.length === 0) return;
+    latestRef.current = { topTokens, traderEdges, timestamp: Date.now() };
+    if (timerRef.current !== undefined) return;
+    timerRef.current = setTimeout(() => {
+      timerRef.current = undefined;
+      writeCache(latestRef.current);
+    }, PERSIST_INTERVAL_MS);
   }, [enabled, topTokens, traderEdges]);
 
-  useEffect(() => { persist(); }, [persist]);
+  // Flush a pending write when the view goes away.
+  useEffect(
+    () => () => {
+      if (timerRef.current === undefined) return;
+      clearTimeout(timerRef.current);
+      timerRef.current = undefined;
+      writeCache(latestRef.current);
+    },
+    [],
+  );
 
   return {
-    cachedTokens: topTokens.length > 0 ? topTokens : (cachedRef.current?.topTokens ?? []),
-    cachedEdges: traderEdges.length > 0 ? traderEdges : (cachedRef.current?.traderEdges ?? []),
+    cachedTokens: topTokens.length > 0 ? topTokens : (cached?.topTokens ?? []),
+    cachedEdges: traderEdges.length > 0 ? traderEdges : (cached?.traderEdges ?? []),
   };
 }

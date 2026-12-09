@@ -10,7 +10,7 @@
 
 export { Swarming } from './Swarming';
 export { GestureHandler } from './GestureHandler';
-export { GLRenderer } from './GLRenderer';
+export { GLRenderer, glAvailable, type GLRendererHandle } from './GLRenderer';
 export { WebViewFallback } from './WebViewFallback';
 export { THEME_COLORS, PERFORMANCE_CONFIGS } from './themes';
 

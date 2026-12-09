@@ -12,6 +12,10 @@ const INITIAL_RECONNECT_MS = 1000;
 const MAX_RECONNECT_MS = 30000;
 const BACKOFF_MULTIPLIER = 2;
 
+function edgeKey(e: TraderEdge): string {
+  return `${e.trader}\u0000${e.tokenAddress}`;
+}
+
 interface UseWebSocketDataOptions {
   source?: string;
   maxNodes?: number;
@@ -34,7 +38,7 @@ export function useWebSocketData({
   const [connected, setConnected] = useState(false);
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectMs = useRef(INITIAL_RECONNECT_MS);
-  const reconnectTimer = useRef<ReturnType<typeof setTimeout>>();
+  const reconnectTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const handleConnectionChange = useCallback((state: boolean) => {
     setConnected(state);
@@ -43,9 +47,12 @@ export function useWebSocketData({
 
   useEffect(() => {
     if (!source) return;
+    const url = source;
+    // Set on cleanup so the close we trigger there does not schedule a reconnect.
+    let disposed = false;
 
     function connect() {
-      const ws = new WebSocket(source!);
+      const ws = new WebSocket(url);
       wsRef.current = ws;
 
       ws.onopen = () => {
@@ -69,21 +76,18 @@ export function useWebSocketData({
           }
           if (msg.traderEdges) {
             setTraderEdges((prev) => {
-              const merged = [...prev];
-              for (const edge of msg.traderEdges) {
-                const idx = merged.findIndex(
-                  (e) => e.source === edge.source && e.target === edge.target,
-                );
-                if (idx >= 0) merged[idx] = edge;
-                else merged.push(edge);
-              }
-              return merged.slice(0, maxNodes * 3);
+              // One edge per trader and token: a newer report replaces the older one in place.
+              const merged = new Map<string, TraderEdge>();
+              for (const e of prev) merged.set(edgeKey(e), e);
+              for (const e of msg.traderEdges as TraderEdge[]) merged.set(edgeKey(e), e);
+              return Array.from(merged.values()).slice(0, maxNodes * 3);
             });
           }
         } catch { /* ignore malformed messages */ }
       };
 
       ws.onclose = () => {
+        if (disposed) return;
         handleConnectionChange(false);
         reconnectTimer.current = setTimeout(() => {
           reconnectMs.current = Math.min(
@@ -102,7 +106,8 @@ export function useWebSocketData({
     connect();
 
     return () => {
-      clearTimeout(reconnectTimer.current);
+      disposed = true;
+      if (reconnectTimer.current !== undefined) clearTimeout(reconnectTimer.current);
       wsRef.current?.close();
       wsRef.current = null;
     };

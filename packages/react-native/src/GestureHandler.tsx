@@ -5,36 +5,27 @@
 // using react-native-gesture-handler and react-native-reanimated.
 // ============================================================================
 
-import React, { useCallback, useRef, type ReactNode } from 'react';
-import { View, type ViewStyle } from 'react-native';
-import {
-  GestureDetector,
-  Gesture,
-  type GestureUpdateEvent,
-  type PinchGestureHandlerEventPayload,
-  type PanGestureHandlerEventPayload,
-  type TapGestureHandlerEventPayload,
-} from 'react-native-gesture-handler';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring,
-} from 'react-native-reanimated';
+import { useMemo, type ComponentType, type ReactNode } from 'react';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import { loadHaptics } from './optional-modules';
 
-/** Attempt to import expo-haptics for tap feedback */
-function tryHaptics(): { impactAsync: (style: string) => Promise<void> } | null {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    return require('expo-haptics');
-  } catch {
-    return null;
-  }
-}
+// Resolved once: the module either is installed or is not.
+const Haptics = loadHaptics();
+
+// Reanimated 3's Animated.View props recurse past TypeScript's instantiation
+// limit against current react-native types; this narrower type is all we pass.
+const AnimatedView = Animated.View as unknown as ComponentType<{
+  style: StyleProp<ViewStyle | ReturnType<typeof useAnimatedStyle>>;
+  children: ReactNode;
+}>;
 
 interface GestureHandlerProps {
   children: ReactNode;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
   hapticsEnabled?: boolean;
+  /** Tap position in the content's own (untransformed) coordinates, in dp. */
   onTap?: (x: number, y: number) => void;
   onPanUpdate?: (dx: number, dy: number) => void;
   onZoomUpdate?: (scale: number) => void;
@@ -52,52 +43,66 @@ export function GestureHandler({
   minZoom = 0.5,
   maxZoom = 4.0,
 }: GestureHandlerProps) {
+  // Gesture callbacks run as worklets on the UI thread, where React refs are
+  // frozen copies, so everything they write must be a shared value.
   const scale = useSharedValue(1);
-  const savedScale = useRef(1);
+  const savedScale = useSharedValue(1);
   const translateX = useSharedValue(0);
   const translateY = useSharedValue(0);
-  const savedTranslateX = useRef(0);
-  const savedTranslateY = useRef(0);
+  const savedTranslateX = useSharedValue(0);
+  const savedTranslateY = useSharedValue(0);
 
-  const handleTap = useCallback(
-    (event: GestureUpdateEvent<TapGestureHandlerEventPayload>) => {
-      if (hapticsEnabled) {
-        const Haptics = tryHaptics();
-        Haptics?.impactAsync('light').catch(() => {});
-      }
-      onTap?.(event.x, event.y);
-    },
-    [hapticsEnabled, onTap],
-  );
+  const gesture = useMemo(() => {
+    // JS-thread callbacks, reached from worklets through runOnJS.
+    const notifyZoom = (value: number) => onZoomUpdate?.(value);
+    const notifyPan = (dx: number, dy: number) => onPanUpdate?.(dx, dy);
 
-  const pinchGesture = Gesture.Pinch()
-    .onUpdate((event: GestureUpdateEvent<PinchGestureHandlerEventPayload>) => {
-      const newScale = Math.min(maxZoom, Math.max(minZoom, savedScale.current * event.scale));
-      scale.value = newScale;
-      onZoomUpdate?.(newScale);
-    })
-    .onEnd(() => {
-      savedScale.current = scale.value;
-    });
+    const pinch = Gesture.Pinch()
+      .onUpdate((event) => {
+        const next = Math.min(maxZoom, Math.max(minZoom, savedScale.value * event.scale));
+        scale.value = next;
+        runOnJS(notifyZoom)(next);
+      })
+      .onEnd(() => {
+        savedScale.value = scale.value;
+      });
 
-  const panGesture = Gesture.Pan()
-    .minPointers(1)
-    .onUpdate((event: GestureUpdateEvent<PanGestureHandlerEventPayload>) => {
-      translateX.value = savedTranslateX.current + event.translationX;
-      translateY.value = savedTranslateY.current + event.translationY;
-      onPanUpdate?.(event.translationX, event.translationY);
-    })
-    .onEnd(() => {
-      savedTranslateX.current = translateX.value;
-      savedTranslateY.current = translateY.value;
-    });
+    const pan = Gesture.Pan()
+      .minPointers(1)
+      .onUpdate((event) => {
+        translateX.value = savedTranslateX.value + event.translationX;
+        translateY.value = savedTranslateY.value + event.translationY;
+        runOnJS(notifyPan)(event.translationX, event.translationY);
+      })
+      .onEnd(() => {
+        savedTranslateX.value = translateX.value;
+        savedTranslateY.value = translateY.value;
+      });
 
-  const tapGesture = Gesture.Tap().onEnd(handleTap);
+    // The tap handler only calls JS, so run it on the JS thread. Its x/y are
+    // relative to the transformed content view, so they already undo pan and zoom.
+    const tap = Gesture.Tap()
+      .runOnJS(true)
+      .onEnd((event) => {
+        if (hapticsEnabled) Haptics?.impactAsync('light').catch(() => {});
+        onTap?.(event.x, event.y);
+      });
 
-  const composed = Gesture.Simultaneous(
-    pinchGesture,
-    Gesture.Race(panGesture, tapGesture),
-  );
+    return Gesture.Simultaneous(pinch, Gesture.Race(pan, tap));
+  }, [
+    hapticsEnabled,
+    maxZoom,
+    minZoom,
+    onPanUpdate,
+    onTap,
+    onZoomUpdate,
+    savedScale,
+    savedTranslateX,
+    savedTranslateY,
+    scale,
+    translateX,
+    translateY,
+  ]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [
@@ -108,12 +113,14 @@ export function GestureHandler({
   }));
 
   return (
-    <View style={[{ flex: 1 }, style]}>
-      <GestureDetector gesture={composed}>
-        <Animated.View style={[{ flex: 1 }, animatedStyle]}>
-          {children}
-        </Animated.View>
+    <View style={[styles.fill, style]}>
+      <GestureDetector gesture={gesture}>
+        <AnimatedView style={[styles.fill, animatedStyle]}>{children}</AnimatedView>
       </GestureDetector>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+});

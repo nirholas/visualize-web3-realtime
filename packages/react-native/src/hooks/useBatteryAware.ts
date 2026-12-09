@@ -7,16 +7,7 @@
 
 import { useEffect, useState } from 'react';
 import type { PerformanceTier } from '../types';
-
-/** Try to import expo-battery; returns null if not installed */
-function tryGetBatteryModule(): { getBatteryLevelAsync: () => Promise<number>; addBatteryLevelListener: (cb: (state: { batteryLevel: number }) => void) => { remove: () => void } } | null {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    return require('expo-battery');
-  } catch {
-    return null;
-  }
-}
+import { loadBattery } from '../optional-modules';
 
 const LOW_BATTERY_THRESHOLD = 0.15;
 const MEDIUM_BATTERY_THRESHOLD = 0.30;
@@ -34,7 +25,7 @@ export function useBatteryAware(
   useEffect(() => {
     if (!enabled) return;
 
-    const Battery = tryGetBatteryModule();
+    const Battery = loadBattery();
     if (!Battery) return;
 
     Battery.getBatteryLevelAsync().then(setBatteryLevel).catch(() => {});

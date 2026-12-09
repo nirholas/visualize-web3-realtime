@@ -19,13 +19,13 @@
 //   - Pinch-to-zoom, drag-to-pan, tap-to-select gestures
 // ============================================================================
 
-import React, { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { View, type ViewStyle } from 'react-native';
-import type { TopToken } from '@web3viz/core';
+import type { TopToken, TraderEdge } from '@web3viz/core';
 import type { SwarmingProps, NodeSelectEvent } from './types';
 import { THEME_COLORS, PERFORMANCE_CONFIGS } from './themes';
 import { GestureHandler } from './GestureHandler';
-import { GLRenderer } from './GLRenderer';
+import { GLRenderer, glAvailable, type GLRendererHandle } from './GLRenderer';
 import { WebViewFallback } from './WebViewFallback';
 import { useWebSocketData, useBatteryAware, useOfflineCache } from './hooks';
 
@@ -34,7 +34,7 @@ export function Swarming({
   data,
   theme = 'dark',
   maxNodes,
-  simulationConfig: _simulationConfig,
+  simulationConfig,
   style,
   renderer = 'webview',
   performance = 'medium',
@@ -69,7 +69,8 @@ export function Swarming({
   const rawTokens = externalTokens ?? wsData.topTokens;
   const rawEdges = externalEdges ?? wsData.traderEdges;
 
-  // Convert static `data` prop to TopToken[] if no other source
+  // Static `data`: nodes become hubs and each edge links its source to the
+  // hub it targets, the same shape live data has.
   const staticTokens = useMemo<TopToken[]>(() => {
     if (rawTokens.length > 0 || !data) return [];
     return data.nodes.map((n) => ({
@@ -79,13 +80,23 @@ export function Swarming({
       chain: 'static',
       trades: 0,
       volume: 0,
-      lastTrade: Date.now(),
-      color: n.color,
+      nativeSymbol: '',
     }));
   }, [data, rawTokens.length]);
 
+  const staticEdges = useMemo<TraderEdge[]>(() => {
+    if (rawEdges.length > 0 || !data?.edges) return [];
+    return data.edges.map((e) => ({
+      trader: e.source,
+      tokenAddress: e.target,
+      chain: 'static',
+      trades: 0,
+      volume: 0,
+    }));
+  }, [data, rawEdges.length]);
+
   const topTokens = rawTokens.length > 0 ? rawTokens : staticTokens;
-  const traderEdges = rawEdges;
+  const traderEdges = rawEdges.length > 0 ? rawEdges : staticEdges;
 
   // Offline cache
   const { cachedTokens, cachedEdges } = useOfflineCache(topTokens, traderEdges, offlineCache);
@@ -102,32 +113,35 @@ export function Swarming({
     [onNodeSelect, finalTokens],
   );
 
-  // Gesture tap → find nearest node (for GL renderer)
+  // GL needs expo-gl; without it the WebView renderer takes over.
+  const useGL = renderer === 'gl' && glAvailable;
+  const glHandle = useRef<GLRendererHandle>(null);
+
+  // The WebView hit-tests taps inside its own page, so only GL needs routing.
   const handleGestureTap = useCallback(
-    (_x: number, _y: number) => {
-      // For GL renderer, hit testing happens in the GL render loop.
-      // For WebView, hit testing happens inside the WebView JS.
-      // This is a placeholder for the GL case — the GLRenderer
-      // calls onNodeTap directly.
+    (x: number, y: number) => {
+      if (useGL) glHandle.current?.tapAt(x, y);
     },
-    [],
+    [useGL],
   );
 
   const containerStyle: ViewStyle = {
     flex: 1,
     backgroundColor: themeColors.background,
-    ...(style as object),
+    ...style,
   };
 
   const rendererElement =
-    renderer === 'gl' ? (
+    useGL ? (
       <GLRenderer
         topTokens={finalTokens}
         traderEdges={finalEdges}
         themeColors={themeColors}
         performanceConfig={performanceConfig}
+        simulationConfig={simulationConfig}
         onNodeTap={handleNodeTap}
         onReady={onReady}
+        handleRef={glHandle}
       />
     ) : (
       <WebViewFallback
