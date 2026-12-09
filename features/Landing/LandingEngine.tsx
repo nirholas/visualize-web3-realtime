@@ -11,6 +11,7 @@
  * - Pointer events for drag/pause interaction
  */
 
+import Link from 'next/link'
 import { useEffect, useRef, useCallback } from 'react'
 import {
   prepareWithSegments,
@@ -282,18 +283,18 @@ export default function LandingEngine() {
       `}</style>
 
       <div ref={stageRef} className="le-stage" />
-      <a className="le-brand" href="/">SWARMING<span className="le-brand-tld">.world</span></a>
+      <Link className="le-brand" href="/">SWARMING<span className="le-brand-tld">.world</span></Link>
       <nav className="le-nav">
-        <a href="/world">World</a>
-        <a href="/agents">Agents</a>
-        <a href="/demos">Demos</a>
-        <a href="/tools">Tools</a>
-        <a href="/docs">Docs</a>
-        <a href="/blog">Blog</a>
-        <a href="/showcase">Showcase</a>
-        <a href="/plugins">Plugins</a>
-        <a href="/playground">Playground</a>
-        <a href="/benchmarks">Benchmarks</a>
+        <Link href="/world">World</Link>
+        <Link href="/agents">Agents</Link>
+        <Link href="/demos">Demos</Link>
+        <Link href="/tools">Tools</Link>
+        <Link href="/docs">Docs</Link>
+        <Link href="/blog">Blog</Link>
+        <Link href="/showcase">Showcase</Link>
+        <Link href="/plugins">Plugins</Link>
+        <Link href="/playground">Playground</Link>
+        <Link href="/benchmarks">Benchmarks</Link>
       </nav>
 
       <div className="le-hint">Drag the orbs &middot; Click to pause &middot; Zero DOM reads</div>

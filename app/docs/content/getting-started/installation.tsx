@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CodeBlock } from '../../components/CodeBlock';
 
 export default function InstallationPage() {
@@ -80,7 +81,7 @@ console.log('All packages imported successfully!');`}
       />
       <p>
         If this compiles without errors, you&apos;re ready. Head to the{' '}
-        <a href="/docs/getting-started/quick-start">Quick Start</a> to build your first visualization.
+        <Link href="/docs/getting-started/quick-start">Quick Start</Link> to build your first visualization.
       </p>
     </>
   );

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CodeBlock } from '../../components/CodeBlock';
 
 export default function QuickStartPage() {
@@ -10,7 +11,7 @@ export default function QuickStartPage() {
 
       <h2 id="minimal-example">Minimal example</h2>
       <p>
-        After <a href="/docs/getting-started/installation">installing</a> the
+        After <Link href="/docs/getting-started/installation">installing</Link> the
         packages, create a component that renders a force graph with the mock
         provider:
       </p>
@@ -35,9 +36,9 @@ export default function App() {
 
       <h2 id="next-steps">Next steps</h2>
       <ul>
-        <li><a href="/docs/getting-started/first-visualization">Your First Visualization</a> — build a complete example step by step.</li>
-        <li><a href="/docs/getting-started/frameworks">Frameworks</a> — integration guides for Next.js, Vite, and more.</li>
-        <li><a href="/docs/guide/data-sources">Data Sources</a> — connect to live WebSocket streams or static datasets.</li>
+        <li><Link href="/docs/getting-started/first-visualization">Your First Visualization</Link> — build a complete example step by step.</li>
+        <li><Link href="/docs/getting-started/frameworks">Frameworks</Link> — integration guides for Next.js, Vite, and more.</li>
+        <li><Link href="/docs/guide/data-sources">Data Sources</Link> — connect to live WebSocket streams or static datasets.</li>
       </ul>
     </>
   );

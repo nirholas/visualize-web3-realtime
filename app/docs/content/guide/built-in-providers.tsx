@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function BuiltInProvidersPage() {
   return (
     <>
@@ -25,8 +27,8 @@ export default function BuiltInProvidersPage() {
       <h2 id="more">More providers</h2>
       <p>
         Need a provider for a different data source?{' '}
-        <a href="/docs/guide/custom-providers">Build your own</a> or check the{' '}
-        <a href="/docs/community/showcase">community showcase</a> for third-party providers.
+        <Link href="/docs/guide/custom-providers">Build your own</Link> or check the{' '}
+        <Link href="/docs/community/showcase">community showcase</Link> for third-party providers.
       </p>
     </>
   );

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CodeBlock } from '../../components/CodeBlock';
 
 export default function ContributingPage() {
@@ -24,7 +25,7 @@ npm run dev`}
 
       <h2 id="project-structure">Project structure</h2>
       <p>
-        See the <a href="/docs/getting-started/installation">Installation</a> page for
+        See the <Link href="/docs/getting-started/installation">Installation</Link> page for
         a full breakdown of the monorepo structure.
       </p>
 

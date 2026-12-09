@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogLayout } from "../../components/BlogLayout";
 import { CodeBlock } from "../../components/CodeBlock";
 
@@ -300,12 +301,12 @@ function InteractiveGraph() {
         </li>
         <li>
           Check out our{" "}
-          <a href="/blog/rendering-5000-particles">performance deep-dive</a>{" "}
+          <Link href="/blog/rendering-5000-particles">performance deep-dive</Link>{" "}
           for the rendering techniques behind the scenes
         </li>
         <li>
           Read the{" "}
-          <a href="/blog/building-realtime-viz-engine">architecture post</a>{" "}
+          <Link href="/blog/building-realtime-viz-engine">architecture post</Link>{" "}
           for the design decisions that make real-time work
         </li>
       </ul>

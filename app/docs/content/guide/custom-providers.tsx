@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CodeBlock } from '../../components/CodeBlock';
 
 export default function CustomProvidersPage() {
@@ -31,7 +32,7 @@ export const myProvider = createProvider({
 
       <h2 id="api-reference">API reference</h2>
       <p>
-        See the <a href="/docs/api/create-provider">createProvider API</a> for
+        See the <Link href="/docs/api/create-provider">createProvider API</Link> for
         the full type signature and options.
       </p>
     </>

@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { PopOutElement } from './PopOutElement'
 
 export function FooterCTA() {
@@ -62,12 +63,12 @@ export function FooterCTA() {
           >
             Star on GitHub
           </a>
-          <a
+          <Link
             href="/docs"
             className="rounded-lg border border-slate-700 px-6 py-3 text-sm font-medium text-slate-300 transition-colors hover:border-slate-500 hover:text-white"
           >
             Read the Docs
-          </a>
+          </Link>
         </div>
       </PopOutElement>
 

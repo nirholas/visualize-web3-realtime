@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function DataSourcesPage() {
   return (
     <>
@@ -13,22 +15,22 @@ export default function DataSourcesPage() {
       </p>
 
       <div className="docs-grid">
-        <a href="/docs/guide/websocket-streams" className="docs-card">
+        <Link href="/docs/guide/websocket-streams" className="docs-card">
           <h3>WebSocket Streams</h3>
           <p>Connect to live data streams for real-time visualization</p>
-        </a>
-        <a href="/docs/guide/static-data" className="docs-card">
+        </Link>
+        <Link href="/docs/guide/static-data" className="docs-card">
           <h3>Static Data</h3>
           <p>Visualize JSON datasets and snapshots</p>
-        </a>
-        <a href="/docs/guide/custom-providers" className="docs-card">
+        </Link>
+        <Link href="/docs/guide/custom-providers" className="docs-card">
           <h3>Custom Providers</h3>
           <p>Create your own provider to connect any data source</p>
-        </a>
-        <a href="/docs/guide/built-in-providers" className="docs-card">
+        </Link>
+        <Link href="/docs/guide/built-in-providers" className="docs-card">
           <h3>Built-in Providers</h3>
           <p>Pre-built providers for Solana, Ethereum, and Kubernetes</p>
-        </a>
+        </Link>
       </div>
     </>
   );

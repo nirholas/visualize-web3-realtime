@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CodeBlock } from '../../components/CodeBlock';
 
 export default function FirstVisualizationPage() {
@@ -117,9 +118,9 @@ export default function Home() {
 
       <h2 id="next-steps">Next steps</h2>
       <ul>
-        <li><a href="/docs/guide/custom-providers">Custom Providers</a> &mdash; connect your own data source</li>
-        <li><a href="/docs/guide/physics-tuning">Physics Tuning</a> &mdash; tweak the simulation parameters</li>
-        <li><a href="/docs/guide/themes">Themes</a> &mdash; match your brand colors</li>
+        <li><Link href="/docs/guide/custom-providers">Custom Providers</Link> &mdash; connect your own data source</li>
+        <li><Link href="/docs/guide/physics-tuning">Physics Tuning</Link> &mdash; tweak the simulation parameters</li>
+        <li><Link href="/docs/guide/themes">Themes</Link> &mdash; match your brand colors</li>
       </ul>
     </>
   );

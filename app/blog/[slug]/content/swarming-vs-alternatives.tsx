@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogLayout } from "../../components/BlogLayout";
 import { CodeBlock } from "../../components/CodeBlock";
 import { BenchmarkChart } from "../../components/BenchmarkChart";
@@ -350,7 +351,7 @@ const cy = cytoscape({
         Try the{" "}
         <a href="https://swarming.world/world">live demo</a> to see 5,000+
         nodes in action, or read the{" "}
-        <a href="/blog/rendering-5000-particles">rendering deep-dive</a> to
+        <Link href="/blog/rendering-5000-particles">rendering deep-dive</Link> to
         understand the techniques behind the performance numbers.
       </p>
     </BlogLayout>
