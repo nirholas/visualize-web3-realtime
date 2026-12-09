@@ -18,6 +18,7 @@
 
 import {
   defineComponent,
+  h,
   ref,
   onMounted,
   onBeforeUnmount,
@@ -129,9 +130,7 @@ export const Swarming = defineComponent({
       overflow: 'hidden',
     };
 
-    return (
-      // @ts-expect-error Vue JSX ref binding
-      <div ref="containerRef" style={style} />
-    );
+    // The string ref binds to the containerRef returned from setup().
+    return h('div', { ref: 'containerRef', style });
   },
 });

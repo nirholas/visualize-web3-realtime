@@ -46,10 +46,10 @@ export function resolvePhysicsMode(mode: PhysicsMode): PhysicsBackend {
 function isWasmAvailable(): boolean {
   try {
     if (typeof WebAssembly !== 'object') return false;
-    const module = new WebAssembly.Module(
+    const probe = new WebAssembly.Module(
       new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00])
     );
-    return module instanceof WebAssembly.Module;
+    return probe instanceof WebAssembly.Module;
   } catch {
     return false;
   }

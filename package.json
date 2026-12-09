@@ -38,7 +38,7 @@
     "build": "next build",
     "build:web": "next build",
     "start": "next start -p 3100",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "typecheck:turbo": "turbo run typecheck",
     "capture-assets": "npx tsx scripts/capture-assets.ts",
@@ -101,7 +101,7 @@
   },
   "lint-staged": {
     "*.{ts,tsx}": [
-      "next lint --fix --file"
+      "eslint --fix"
     ]
   },
   "overrides": {
