@@ -33,6 +33,12 @@ export interface EditorEdge {
   color: string;
 }
 
+/** Input for adding a node: every field is optional and missing ones get the editor's defaults. */
+export type NewEditorNode = Partial<EditorNode>;
+
+/** Input for adding an edge: source and target are required, the rest get the editor's defaults. */
+export type NewEditorEdge = Pick<EditorEdge, 'source' | 'target'> & Partial<Omit<EditorEdge, 'source' | 'target'>>;
+
 // ---------------------------------------------------------------------------
 // Graph state
 // ---------------------------------------------------------------------------
@@ -156,11 +162,11 @@ export interface EditorHandle {
   /** Check if redo is available */
   canRedo: () => boolean;
   /** Add a node programmatically */
-  addNode: (node: Omit<EditorNode, 'id'> & { id?: string }) => EditorNode;
+  addNode: (node: NewEditorNode) => EditorNode;
   /** Remove a node */
   removeNode: (id: string) => void;
   /** Add an edge */
-  addEdge: (edge: Omit<EditorEdge, 'id'> & { id?: string }) => EditorEdge;
+  addEdge: (edge: NewEditorEdge) => EditorEdge;
   /** Remove an edge */
   removeEdge: (id: string) => void;
   /** Apply a layout algorithm */

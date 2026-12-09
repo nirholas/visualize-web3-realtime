@@ -36,6 +36,8 @@ export type {
   EditorHandle,
   EditorTool,
   EditorAction,
+  NewEditorNode,
+  NewEditorEdge,
   EdgeStyle,
   EdgeDirection,
   LayoutType,

@@ -22,6 +22,8 @@ import type {
   EditorNode,
   EditorEdge,
   EditorTool,
+  NewEditorNode,
+  NewEditorEdge,
   EditorAction,
   LayoutType,
   SelectionState,
@@ -45,6 +47,9 @@ import { createPersistence, type PersistenceStrategy } from './Persistence';
 import { EditorNodeView, InlineLabelEditor, ContextMenu, type ContextMenuProps } from './NodeEditor';
 import { EditorEdgeView, DragEdgePreview } from './EdgeEditor';
 import { Toolbar } from './Toolbar';
+
+/** Smallest width or height, in canvas units, a node can be resized to. */
+const MIN_SIZE = 40;
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -240,7 +245,7 @@ const EditorMode = forwardRef<EditorHandle, EditorConfig>(function EditorMode(pr
   // -------------------------------------------------------------------------
 
   const addNode = useCallback(
-    (partial: Omit<EditorNode, 'id'> & { id?: string }): EditorNode => {
+    (partial: NewEditorNode): EditorNode => {
       const node: EditorNode = {
         id: partial.id ?? nextNodeId(),
         label: partial.label ?? 'Node',
@@ -281,7 +286,7 @@ const EditorMode = forwardRef<EditorHandle, EditorConfig>(function EditorMode(pr
   );
 
   const addEdge = useCallback(
-    (partial: Omit<EditorEdge, 'id'> & { id?: string }): EditorEdge => {
+    (partial: NewEditorEdge): EditorEdge => {
       const edge: EditorEdge = {
         id: partial.id ?? nextEdgeId(),
         source: partial.source,
