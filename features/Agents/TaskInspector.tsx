@@ -61,10 +61,20 @@ function getLatestReasoning(events: AgentEvent[]): string | null {
   return null;
 }
 
-export const TaskInspectorPanel = memo<TaskInspectorPanelProps>(
-  ({ task, agent, toolCalls, subAgents, recentEvents, onClose }) => {
-    if (!task || !agent) return null;
+type TaskInspectorContentProps = Omit<TaskInspectorPanelProps, 'task' | 'agent'> & {
+  task: AgentTask;
+  agent: AgentIdentity;
+};
 
+/** Renders nothing until a task and its agent are selected, so the content's hooks always run in full. */
+export const TaskInspectorPanel = memo<TaskInspectorPanelProps>(({ task, agent, ...rest }) =>
+  task && agent ? <TaskInspectorContent task={task} agent={agent} {...rest} /> : null,
+);
+
+TaskInspectorPanel.displayName = 'TaskInspectorPanel';
+
+const TaskInspectorContent = memo<TaskInspectorContentProps>(
+  ({ task, agent, toolCalls, subAgents, recentEvents, onClose }) => {
     const statusColor = TASK_STATUS_COLORS[task.status] || '#999999';
     const statusIcon = getStatusIcon(task.status);
 
@@ -459,4 +469,4 @@ export const TaskInspectorPanel = memo<TaskInspectorPanelProps>(
   },
 );
 
-TaskInspectorPanel.displayName = 'TaskInspectorPanel';
+TaskInspectorContent.displayName = 'TaskInspectorContent';

@@ -188,15 +188,19 @@ ToolCategoryToggle.displayName = 'ToolCategoryToggle';
 // Executor Status
 // ---------------------------------------------------------------------------
 
-const ExecutorStatus = memo<{ executorState: ExecutorState | null }>(({ executorState }) => {
-  if (!executorState) {
-    return (
-      <div style={{ fontSize: 9, color: '#555', padding: '4px 0' }}>
-        (No executor)
-      </div>
-    );
-  }
+const ExecutorStatus = memo<{ executorState: ExecutorState | null }>(({ executorState }) =>
+  executorState ? (
+    <ExecutorDetails executorState={executorState} />
+  ) : (
+    <div style={{ fontSize: 9, color: '#555', padding: '4px 0' }}>
+      (No executor)
+    </div>
+  ),
+);
 
+ExecutorStatus.displayName = 'ExecutorStatus';
+
+const ExecutorDetails = memo<{ executorState: ExecutorState }>(({ executorState }) => {
   const uptime = formatUptime(executorState.uptime);
   const [isHealthy, setIsHealthy] = useState(true);
   useEffect(() => {
@@ -225,7 +229,7 @@ const ExecutorStatus = memo<{ executorState: ExecutorState | null }>(({ executor
   );
 });
 
-ExecutorStatus.displayName = 'ExecutorStatus';
+ExecutorDetails.displayName = 'ExecutorDetails';
 
 // ---------------------------------------------------------------------------
 // Sidebar
