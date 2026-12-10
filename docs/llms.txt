@@ -1,0 +1,22 @@
+# visualize-web3-realtime
+
+> A TypeScript monorepo that renders streaming data as a real-time 3D force-directed graph in the browser (React, Three.js, d3-force), with data providers for Pump.fun, Ethereum, Base and Binance, an AI agent orchestration view and an embeddable graph bundle. This site is the documentation index. The hosted app at swarming.dev is offline, so run it from a clone with `npm install && npm run dev` (port 3100).
+
+The repository is licensed all rights reserved (see LICENSE). The `@nirholas/swarming` UMD bundle and `swarming-physics` are the packages published on npm.
+
+## Docs
+
+- [Documentation index](https://swarming.world/): overview, commands, script-tag example and FAQ
+- [Getting started](https://github.com/nirholas/visualize-web3-realtime/blob/main/docs/getting-started.md): run the app from a clone
+- [Examples](https://github.com/nirholas/visualize-web3-realtime/blob/main/docs/examples.md): snippets from the README
+- [README](https://github.com/nirholas/visualize-web3-realtime#readme): full reference
+- [Architecture](https://github.com/nirholas/visualize-web3-realtime/blob/main/docs/ARCHITECTURE.md): data flow and rendering pipeline
+- [Providers](https://github.com/nirholas/visualize-web3-realtime/blob/main/docs/PROVIDERS.md): built-in providers and how to write one
+- [Components](https://github.com/nirholas/visualize-web3-realtime/blob/main/docs/COMPONENTS.md): ForceGraph props and the imperative handle
+- [Full text for LLMs](https://github.com/nirholas/visualize-web3-realtime/blob/main/llms-full.txt): the README inlined
+
+## Project
+
+- [Source](https://github.com/nirholas/visualize-web3-realtime)
+- [Issues](https://github.com/nirholas/visualize-web3-realtime/issues)
+- [AGENTS.md](https://github.com/nirholas/visualize-web3-realtime/blob/main/AGENTS.md): guidance for coding agents

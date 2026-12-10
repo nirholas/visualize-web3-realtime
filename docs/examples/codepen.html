@@ -1,18 +1,20 @@
 <!--
-  Swarming — CodePen-Ready Example
+  Swarming: CodePen-ready example
 
   Copy this into a new CodePen pen. The Swarming library is loaded
   from unpkg CDN, so no build step is needed.
 
-  CDN URL: https://unpkg.com/swarming/dist/swarming.umd.js
-  Alt CDN: https://cdn.jsdelivr.net/npm/swarming/dist/swarming.umd.js
+  CDN URL: https://unpkg.com/@nirholas/swarming/dist/swarming.umd.js
+  Alt CDN: https://cdn.jsdelivr.net/npm/@nirholas/swarming/dist/swarming.umd.js
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Swarming — CodePen Example</title>
+  <title>Swarming: CodePen example</title>
+  <link rel="canonical" href="https://swarming.world/examples/codepen.html">
+  <meta name="description" content="A single-file example that loads the @nirholas/swarming UMD bundle from unpkg and renders a 3D force-directed graph with no build step.">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: #0a0a1a; overflow: hidden; }
@@ -22,7 +24,7 @@
 <body>
   <div id="viz"></div>
 
-  <script src="https://unpkg.com/swarming/dist/swarming.umd.js"></script>
+  <script src="https://unpkg.com/@nirholas/swarming/dist/swarming.umd.js"></script>
   <script>
     // --- Option A: Static data ---
     Swarming.create('#viz', {

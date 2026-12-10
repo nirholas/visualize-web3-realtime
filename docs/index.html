@@ -1,12 +1,41 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>visualize-web3-realtime documentation</title>
-<meta name="description" content="GPU-accelerated real-time 3D network visualization for any streaming data source. React + Three.js + D3-force. 5,000+ nodes at 60fps.">
-<meta property="og:title" content="visualize-web3-realtime documentation">
-<meta property="og:description" content="GPU-accelerated real-time 3D network visualization for any streaming data source. React + Three.js + D3-force. 5,000+ nodes at 60fps.">
+<title>visualize-web3-realtime (swarming): real-time 3D force-directed graphs for streaming data</title>
+<meta name="description" content="Real-time 3D force-directed graph engine for streaming data. React, Three.js and d3-force, with providers for Pump.fun, Ethereum, Base and Binance and an AI agent orchestration view.">
+<link rel="canonical" href="https://swarming.world/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="visualize-web3-realtime">
+<meta property="og:title" content="visualize-web3-realtime (swarming): real-time 3D force-directed graphs for streaming data">
+<meta property="og:description" content="Real-time 3D force-directed graph engine for streaming data. React, Three.js and d3-force, with providers for Pump.fun, Ethereum, Base and Binance and an AI agent orchestration view.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://swarming.world/">
+<meta property="og:image" content="https://swarming.world/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="visualize-web3-realtime: a force-directed network graph of glowing nodes and edges">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="visualize-web3-realtime (swarming): real-time 3D force-directed graphs for streaming data">
+<meta name="twitter:description" content="Real-time 3D force-directed graph engine for streaming data. React, Three.js and d3-force, with providers for Pump.fun, Ethereum, Base and Binance and an AI agent orchestration view.">
+<meta name="twitter:image" content="https://swarming.world/assets/og-image.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#128230;</text></svg>">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "SoftwareSourceCode",
+ "name": "visualize-web3-realtime",
+ "alternateName": "swarming",
+ "description": "Real-time 3D force-directed graph engine for streaming data. React, Three.js and d3-force, with providers for Pump.fun, Ethereum, Base and Binance and an AI agent orchestration view.",
+ "url": "https://swarming.world/",
+ "codeRepository": "https://github.com/nirholas/visualize-web3-realtime",
+ "programmingLanguage": "TypeScript",
+ "license": "https://github.com/nirholas/visualize-web3-realtime/blob/main/LICENSE",
+ "author": {
+  "@type": "Person",
+  "name": "nirholas",
+  "url": "https://github.com/nirholas"
+ },
+ "image": "https://swarming.world/assets/og-image.png"
+}</script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{--bg:#0b0d12;--panel:#12151d;--panel2:#161a24;--line:#242a38;--fg:#e7eaf3;
@@ -57,63 +86,71 @@ th{background:var(--panel2)}
 footer.site{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13.5px}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .badge{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
-</style></head><body>
+</style>
+</head><body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="./index.html">visualize-web3-realtime <span>docs</span></a>
+  <a class="brand" href="./">visualize-web3-realtime <span>docs</span></a>
   <nav class="top">
-    <a href="#start">Get started</a><a href="#examples">Examples</a>
-    <a href="./getting-started.md">Guide</a>
+    <a href="#start">Get started</a><a href="#examples">Examples</a><a href="#faq">FAQ</a>
+    <a href="https://github.com/nirholas/visualize-web3-realtime/blob/main/docs/getting-started.md">Guide</a>
     <a href="https://github.com/nirholas/visualize-web3-realtime">GitHub</a>
   </nav>
 </div></header>
-<div class="wrap">
+<main class="wrap">
 <section class="hero" style="border:0">
   <span class="eyebrow">nirholas / visualize-web3-realtime</span>
-  <h1>visualize-web3-realtime</h1>
-  <p class="lede">GPU-accelerated real-time 3D network visualization for any streaming data source. React + Three.js + D3-force. 5,000+ nodes at 60fps.</p>
-  <div class="badges"><span class="badge">v0.1.0</span><span class="badge">SEE LICENSE IN LICENSE</span><span class="badge">TypeScript</span></div>
+  <h1>Real-time 3D force-directed graphs for streaming data</h1>
+  <p class="lede">visualize-web3-realtime (the swarming engine) is a TypeScript monorepo that renders live data streams as a 3D graph in the browser, with React, Three.js and d3-force. It ships providers for Pump.fun, Ethereum, Base and Binance, and a view for AI agent orchestration.</p>
+  <div class="badges"><span class="badge">v0.1.0</span><span class="badge">All rights reserved, see LICENSE</span><span class="badge">TypeScript</span></div>
   <div class="cta">
     <a class="btn" href="#start">Get started</a>
     <a class="btn ghost" href="https://github.com/nirholas/visualize-web3-realtime">View source</a>
   </div>
-  <div class="install"><code>npm install &amp;&amp; npm run dev</code><button class="copy" type="button">Copy</button></div>
+  <div class="install"><code>git clone https://github.com/nirholas/visualize-web3-realtime.git &amp;&amp; cd visualize-web3-realtime &amp;&amp; npm install &amp;&amp; npm run dev</code><button class="copy" type="button">Copy</button></div>
 </section>
 
-<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities documented in this repository.</p><div class="grid"><div class="card"><h3>What You Get</h3><p>See the <a href="https://github.com/nirholas/visualize-web3-realtime#readme">full documentation</a> for details.</p></div><div class="card"><h3>Features</h3><p>See the <a href="https://github.com/nirholas/visualize-web3-realtime#readme">full documentation</a> for details.</p></div><div class="card"><h3>AI Agent Detection</h3><p>See the <a href="https://github.com/nirholas/visualize-web3-realtime#readme">full documentation</a> for details.</p></div><div class="card"><h3>DeFi Protocol Tracking via MCP</h3><p>See the <a href="https://github.com/nirholas/visualize-web3-realtime#readme">full documentation</a> for details.</p></div><div class="card"><h3>Pages &amp; Routes</h3><p>See the <a href="https://github.com/nirholas/visualize-web3-realtime#readme">full documentation</a> for details.</p></div><div class="card"><h3>Core Application</h3><p>See the <a href="https://github.com/nirholas/visualize-web3-realtime#readme">full documentation</a> for details.</p></div></div></section>
+<section id="features"><h2 class="sec">What it does</h2><p class="sub">Capabilities that exist in the repository today.</p><div class="grid"><div class="card"><h3>GPU-instanced rendering</h3><p>Graph nodes are drawn with Three.js <code>InstancedMesh</code>, and a <code>SpatialHash</code> grid answers proximity queries.</p></div><div class="card"><h3>Streaming data providers</h3><p>Pump.fun (Solana), Ethereum, Base, Binance, AI agent detection, ERC-8004 and custom WebSocket, REST, SSE or callback sources.</p></div><div class="card"><h3>AI agent orchestration view</h3><p>The <code>/agents</code> page graphs agents, tasks and tool calls with a task inspector and a timeline scrubber.</p></div><div class="card"><h3>AI scene control</h3><p>A chat window drives the scene through 5 tools, using Groq by default and Anthropic as the fallback.</p></div><div class="card"><h3>MCP server</h3><p><code>@web3viz/mcp</code> exposes 4 resources to AI agents: protocol_stats, recent_trades, agent_activity and proof_status.</p></div><div class="card"><h3>Framework wrappers</h3><p>Engine and wrappers for React, Vue, Svelte and React Native, plus the <code>@nirholas/swarming</code> UMD bundle for script tags.</p></div></div></section>
 
 <section id="start">
   <h2 class="sec">Get started</h2>
-  <p class="sub">Install it, then run your first command.</p>
-  <pre><code>npm install &amp;&amp; npm run dev</code></pre>
-  <table><thead><tr><th>Command</th><th>Runs</th></tr></thead><tbody><tr><td><code>npm run dev</code></td><td><code>next dev -p 3100</code></td></tr><tr><td><code>npm run build</code></td><td><code>next build</code></td></tr><tr><td><code>npm run start</code></td><td><code>next start -p 3100</code></td></tr><tr><td><code>npm run lint</code></td><td><code>next lint</code></td></tr><tr><td><code>npm run typecheck</code></td><td><code>tsc --noEmit</code></td></tr><tr><td><code>npm run test</code></td><td><code>vitest run</code></td></tr></tbody></table>
-  <p><a href="./getting-started.md">Read the full getting started guide</a></p>
+  <p class="sub">Clone, install, run. Open <code>http://localhost:3100</code>. The default providers need no API keys.</p>
+  <pre><code>git clone https://github.com/nirholas/visualize-web3-realtime.git
+cd visualize-web3-realtime
+npm install
+npm run dev</code></pre>
+  <table><thead><tr><th>Command</th><th>Runs</th></tr></thead><tbody><tr><td><code>npm run dev</code></td><td><code>next dev -p 3100</code></td></tr><tr><td><code>npm run build</code></td><td><code>next build</code></td></tr><tr><td><code>npm run start</code></td><td><code>next start -p 3100</code></td></tr><tr><td><code>npm run lint</code></td><td><code>eslint .</code></td></tr><tr><td><code>npm run typecheck</code></td><td><code>tsc --noEmit</code></td></tr><tr><td><code>npm run test</code></td><td><code>vitest run</code></td></tr></tbody></table>
+  <p><a href="https://github.com/nirholas/visualize-web3-realtime/blob/main/docs/getting-started.md">Read the getting started guide</a></p>
 </section>
 
 <section id="examples">
   <h2 class="sec">Examples</h2>
-  <p class="sub">Taken directly from this repository's documentation.</p>
-  <pre><code>git clone https://github.com/nirholas/visualize-web3-realtime.git
-cd visualize-web3-realtime
-npm install &amp;&amp; npm run dev</code></pre><pre><code>git clone https://github.com/nirholas/visualize-web3-realtime.git
-cd visualize-web3-realtime
-npm install          # links every packages/* workspace</code></pre><pre><code>node packages/create-swarming-app/dist/index.js my-viz       # React + swarming, ready to go
-node packages/create-swarming-plugin/dist/index.js my-plugin  # Plugin scaffold with hot reload</code></pre>
-  <p><a href="./examples.md">More examples</a></p>
+  <p class="sub">Embed the graph from a script tag with the published <code>@nirholas/swarming</code> bundle.</p>
+  <pre><code>&lt;div id="viz" style="width: 100%; height: 600px"&gt;&lt;/div&gt;
+&lt;script src="https://unpkg.com/@nirholas/swarming/dist/swarming.umd.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const viz = Swarming.create('#viz', { source: 'wss://my-data-stream' });
+&lt;/script&gt;</code></pre>
+  <p><a href="https://github.com/nirholas/visualize-web3-realtime/blob/main/docs/examples.md">More examples</a> &middot; <a href="./examples/codepen.html">CodePen example page</a></p>
+</section>
+
+<section id="faq">
+  <h2 class="sec">FAQ</h2>
+  <div class="grid"><details class="card"><summary><h3 style="display:inline">What is visualize-web3-realtime?</h3></summary><p>A TypeScript monorepo for drawing streaming data as a real-time 3D force-directed graph in the browser. It contains the swarming engine, a Next.js reference app, data providers and an AI agent orchestration view.</p></details><details class="card"><summary><h3 style="display:inline">How do I run it?</h3></summary><p>Clone the repository, run <code>npm install</code>, then <code>npm run dev</code> and open <code>http://localhost:3100</code>. The default providers need no API keys.</p></details><details class="card"><summary><h3 style="display:inline">Which data sources are built in?</h3></summary><p>Pump.fun on Solana, Ethereum, Base, Binance CEX volume, AI agent detection, ERC-8004 events and a mock provider for development. You can also write a custom provider for any WebSocket, REST, SSE or callback source.</p></details><details class="card"><summary><h3 style="display:inline">Can I embed the graph without a build step?</h3></summary><p>Yes. The <code>@nirholas/swarming</code> package on npm ships a UMD bundle that exposes <code>Swarming.create(selector, options)</code> and loads from a script tag.</p></details><details class="card"><summary><h3 style="display:inline">Does it have a hosted demo?</h3></summary><p>No. The hosted demo at swarming.dev is offline while hosting is migrated, and this site is the documentation index. Run <code>npm run dev</code> from a clone for the live app.</p></details><details class="card"><summary><h3 style="display:inline">What license does it use?</h3></summary><p>All rights reserved. See the <a href="https://github.com/nirholas/visualize-web3-realtime/blob/main/LICENSE">LICENSE</a> file. Contact the owner for permission to use or redistribute it.</p></details></div>
 </section>
 
 <section id="more">
   <h2 class="sec">Reference</h2>
   <div class="grid">
     <a class="card" href="https://github.com/nirholas/visualize-web3-realtime#readme"><h3>Full README</h3><p>Complete reference documentation.</p></a>
-    <a class="card" href="./getting-started.md"><h3>Getting started</h3><p>Install, configure, and run.</p></a>
-    <a class="card" href="./examples.md"><h3>Examples</h3><p>Copy-paste snippets that work.</p></a>
+    <a class="card" href="https://github.com/nirholas/visualize-web3-realtime/blob/main/docs/getting-started.md"><h3>Getting started</h3><p>Install, configure, and run.</p></a>
+    <a class="card" href="https://github.com/nirholas/visualize-web3-realtime/blob/main/docs/examples.md"><h3>Examples</h3><p>Copy-paste snippets.</p></a>
     <a class="card" href="https://github.com/nirholas/visualize-web3-realtime/issues"><h3>Issues</h3><p>Report a bug or request a feature.</p></a>
   </div>
 </section>
-</div>
+</main>
 <footer class="site"><div class="wrap">
   <a href="https://github.com/nirholas/visualize-web3-realtime">github.com/nirholas/visualize-web3-realtime</a>
-  &middot; Documentation generated from this repository's own README and manifest.
+  &middot; <a href="./llms.txt">llms.txt</a>
 </div></footer>
 <script>
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
@@ -121,4 +158,5 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
   try{await navigator.clipboard.writeText(t);const o=b.innerText;b.innerText='Copied';
       setTimeout(()=>b.innerText=o,1400);}catch(e){b.innerText='Press Ctrl+C';}
 }));
-</script></body></html>
+</script>
+</body></html>

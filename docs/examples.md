@@ -1,8 +1,8 @@
 # visualize-web3-realtime examples
 
-GPU-accelerated real-time 3D network visualization for any streaming data source. React + Three.js + D3-force. 5,000+ nodes at 60fps.
+Snippets taken from the repository README. For the full reference see the [README](https://github.com/nirholas/visualize-web3-realtime#readme).
 
-## Example 1
+## Run the app from a clone
 
 ```bash
 git clone https://github.com/nirholas/visualize-web3-realtime.git
@@ -10,7 +10,7 @@ cd visualize-web3-realtime
 npm install && npm run dev
 ```
 
-## Example 2
+## Link every workspace package
 
 ```bash
 git clone https://github.com/nirholas/visualize-web3-realtime.git
@@ -18,27 +18,27 @@ cd visualize-web3-realtime
 npm install          # links every packages/* workspace
 ```
 
-## Example 3
+## Scaffold a project
 
 ```bash
 node packages/create-swarming-app/dist/index.js my-viz       # React + swarming, ready to go
 node packages/create-swarming-plugin/dist/index.js my-plugin  # Plugin scaffold with hot reload
 ```
 
-## Example 4
+## Routes served by the app
 
 ```text
 localhost:3100/
-├── /world           Force-directed 3D graph — live Solana/ETH/Base streams, desktop shell, AI chat
-├── /agents          Agent orchestration graph — task DAGs, tool calls, reasoning traces
-├── /embed           Embeddable widget — iframe or <script> tag, URL-parameterized
+├── /world           Force-directed 3D graph: live Solana/ETH/Base streams, desktop shell, AI chat
+├── /agents          Agent orchestration graph: task DAGs, tool calls, reasoning traces
+├── /embed           Embeddable widget: iframe or <script> tag, URL-parameterized
 ├── /demos/*         6 simulation scenarios (GitHub activity, K8s pods, API traffic, agents, social, IoT)
-├── /playground      Live editor — modify graph parameters, observe results in real time
+├── /playground      Live editor: modify graph parameters, observe results in real time
 ├── /docs            Full reference documentation
-└── /plugins         Extensible plugin registry — data sources, renderers, themes
+└── /plugins         Extensible plugin registry: data sources, renderers, themes
 ```
 
-## Example 5
+## Data flow
 
 ```text
 ┌────────────────────────────────────────────────────────────────────┐
@@ -51,8 +51,8 @@ localhost:3100/
 │         │                                                          │
 │         ▼                                                          │
 │  ┌──────────────────────────────────────────────────────────┐      │
-│  │  useProviders() — event buffering, merge, filtering      │      │
-│  │  BoundedMap/BoundedSet — LRU-evicting caches             │      │
+│  │  useProviders(): event buffering, merge, filtering      │      │
+│  │  BoundedMap/BoundedSet: LRU-evicting caches             │      │
 │  └──────────────┬───────────────────────────────────────────┘      │
 │                 │                                                   │
 │    ┌────────────┼────────────┬──────────────┐                      │
@@ -68,7 +68,7 @@ localhost:3100/
 └────────────────────────────────────────────────────────────────────┘
 ```
 
-## Example 6
+## Repository layout
 
 ```text
 app/                          # Next.js App Router
@@ -104,7 +104,7 @@ packages/
   ui/                         # Design system, tokens, components
   utils/                      # Snapshots, sharing, formatting
   mcp/                        # MCP server (DeFi Llama, cookie.fun, proofs)
-  executor/                   # Agent execution server (broken: missing ws dep)
+  executor/                   # Agent execution server
   engine/                     # Framework-agnostic simulation
   react/                      # React wrapper
   vue/                        # Vue 3 wrapper
@@ -117,17 +117,17 @@ packages/
   create-swarming-app/        # Project scaffolder
   create-swarming-plugin/     # Plugin scaffolder
 apps/
-  playground/                 # Standalone demo app (broken: broken import)
+  playground/                 # Standalone demo app
   mobile-demo/                # Expo React Native demo
 hooks/                        # useAgentEvents, useAgentProvider, useAgentKeyboardShortcuts
 public/
   .well-known/                # Web3 metadata (x402, nostr, DID, wallets, security.txt)
-  diagrams/                   # 18 SVG architecture diagrams
+  diagrams/                   # SVG architecture diagrams
 scripts/                      # capture-assets.ts, record-demo.sh, pre-commit hook
 benchmarks/                   # Performance benchmarking suite (Playwright + Chrome)
 docs/                         # Markdown documentation
-prompts/                      # 19 AI development prompts
-tasks/                        # 41 project task files
+prompts/                      # AI development prompts
+tasks/                        # Project task files
 ```
 
 
