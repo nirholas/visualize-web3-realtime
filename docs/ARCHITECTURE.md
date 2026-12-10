@@ -70,7 +70,7 @@ This layer provides a comprehensive design system and a library of reusable UI c
 
 ### 5. Application Layer (`app/` + `features/`)
 
-This is the main Next.js 14 application that brings everything together. It uses the App Router to define the pages and API routes. The `features/` directory contains the feature-specific components that are composed on the pages.
+This is the main Next.js application that brings everything together. It uses the App Router to define the pages and API routes. The `features/` directory contains the feature-specific components that are composed on the pages.
 
 ---
 

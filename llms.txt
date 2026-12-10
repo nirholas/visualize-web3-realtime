@@ -1,14 +1,15 @@
 # visualize-web3-realtime
 
-> Real-time multi-chain transaction visualizer: watch Pump.fun, Raydium, Uniswap & PancakeSwap trades as physics-based particle nodes on a dark canvas
+> A TypeScript monorepo that renders streaming data as a real-time 3D force-directed graph (React, Three.js, d3-force), with data providers for Pump.fun, Ethereum, Base and Binance and an AI agent orchestration view.
 
-visualize-web3-realtime is an open-source repository by nirholas, part of the three.ws ecosystem.
+visualize-web3-realtime is a public repository by nirholas, part of the three.ws ecosystem. It is licensed all rights reserved (see LICENSE).
 
 ## Docs
 
 - [README](https://github.com/nirholas/visualize-web3-realtime/blob/HEAD/README.md): install, usage and reference
 - [Get Started in 30 Seconds](https://github.com/nirholas/visualize-web3-realtime/blob/HEAD/README.md#get-started-in-30-seconds)
 - [Features](https://github.com/nirholas/visualize-web3-realtime/blob/HEAD/README.md#features)
+- [FAQ](https://github.com/nirholas/visualize-web3-realtime/blob/HEAD/README.md#faq)
 - [Supported Chains & Data Sources](https://github.com/nirholas/visualize-web3-realtime/blob/HEAD/README.md#supported-chains-data-sources)
 - [Pages & Routes](https://github.com/nirholas/visualize-web3-realtime/blob/HEAD/README.md#pages-routes)
 - [Architecture](https://github.com/nirholas/visualize-web3-realtime/blob/HEAD/README.md#architecture)
@@ -23,6 +24,6 @@ visualize-web3-realtime is an open-source repository by nirholas, part of the th
 - [Source](https://github.com/nirholas/visualize-web3-realtime)
 - [Issues](https://github.com/nirholas/visualize-web3-realtime/issues)
 - [Discussions](https://github.com/nirholas/visualize-web3-realtime/discussions)
-- [Homepage](https://swarming.world)
+- [Homepage](https://swarming.world): documentation index
 - [three.ws](https://three.ws): the platform this is part of
 - [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)

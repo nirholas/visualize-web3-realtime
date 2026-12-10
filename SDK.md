@@ -24,7 +24,7 @@ visualize-web3-realtime/
 │   ├── svelte/             # Svelte wrapper
 │   ├── react-native/       # React Native + Expo wrapper
 │   ├── swarming/           # CDN/UMD bundle
-│   ├── swarming-physics/   # Rust/WASM Barnes-Hut simulation (3-5x faster)
+│   ├── swarming-physics/   # Rust/WASM Barnes-Hut simulation
 │   ├── swarming-collab-server/ # WebSocket relay for multiplayer
 │   ├── agent-bridge/       # CLI for connecting external AI agents
 │   ├── create-swarming-app/    # Project scaffolder CLI
@@ -34,7 +34,7 @@ visualize-web3-realtime/
 ├── apps/
 │   ├── playground/         # Standalone Next.js demo app
 │   └── mobile-demo/        # Expo React Native demo
-├── app/                    # Main Next.js 14 app (live data)
+├── app/                    # Main Next.js app (live data)
 ├── features/               # Feature modules (World, Agents, Scrollytelling, Landing, Demos, Tools)
 ├── hooks/                  # Custom React hooks (useAgentEvents, useAgentProvider)
 └── turbo.json              # Turborepo pipeline config
@@ -164,7 +164,7 @@ Agent execution server for autonomous DeFi tasks.
 
 | Package | Description |
 |---|---|
-| `swarming-physics` | Rust/WASM Barnes-Hut force simulation (3-5x faster than JS) |
+| `swarming-physics` | Rust/WASM Barnes-Hut force simulation |
 | `swarming-collab-server` | WebSocket relay for multiplayer collaboration |
 | `agent-bridge` | CLI to connect external AI agents to visualization |
 | `create-swarming-app` | Project scaffolder — `npx create-swarming-app` |
@@ -257,7 +257,7 @@ Override any token via CSS or the `ThemeProvider`:
 | Layer | Technology |
 |-------|-----------|
 | Monorepo | Turborepo + npm workspaces |
-| Framework | Next.js 14 (App Router), React 18 |
+| Framework | Next.js 15 (App Router), React 19 |
 | 3D | React Three Fiber + Three.js + @react-three/drei |
 | Physics | d3-force-3d (CPU) + WASM Barnes-Hut (Rust) |
 | Animation | Framer Motion |

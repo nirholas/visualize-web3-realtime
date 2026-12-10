@@ -4,12 +4,12 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-Real-time multi-chain transaction visualizer - watch Pump.fun, Raydium, Uniswap & PancakeSwap trades as physics-based particle nodes on a dark canvas
+A TypeScript monorepo that renders streaming data as a real-time 3D force-directed graph (React, Three.js, d3-force), with data providers for Pump.fun, Ethereum, Base and Binance and an AI agent orchestration view.
 
 - Homepage: https://swarming.world
 - Source: https://github.com/nirholas/visualize-web3-realtime
 - Primary language: TypeScript
-- License: Other (see the LICENSE file)
+- License: all rights reserved (see the LICENSE file)
 
 ## Repository layout
 
@@ -33,6 +33,10 @@ Real-time multi-chain transaction visualizer - watch Pump.fun, Raydium, Uniswap 
 - `CHANGELOG.md`
 - `CLAUDE.md`
 - `package.json`
+
+## Documentation site
+
+https://swarming.world is a static GitHub Pages site (legacy build, branch `main`, folder `/docs`, custom domain in `docs/CNAME`). Edit `docs/index.html`, `docs/robots.txt`, `docs/sitemap.xml` and `docs/llms.txt` directly; a push to `main` deploys it. The Next.js app in `app/` is not what that domain serves.
 
 ## Setup
 

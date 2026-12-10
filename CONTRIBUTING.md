@@ -7,8 +7,8 @@ We love contributions! Whether it's a bug fix, new feature, documentation improv
 ## Quick Start (5 minutes)
 
 ```bash
-git clone https://github.com/nirholas/swarming.world.git
-cd swarming.world
+git clone https://github.com/nirholas/visualize-web3-realtime.git
+cd visualize-web3-realtime
 npm install
 npm run dev
 ```
@@ -55,7 +55,7 @@ packages/
 ├── create-swarming-app/     # Project scaffolder
 ├── create-swarming-plugin/  # Plugin scaffolder
 
-app/                  # Next.js 14 reference app (App Router)
+app/                  # Next.js reference app (App Router)
   api/                # 4 API routes (world-chat, executor, agents/cookie, thumbnail)
   world/              # Main 3D visualization page
   agents/             # AI agent dashboard
@@ -102,7 +102,7 @@ Not sure where to start? Here are some options:
 
 - **`good-first-issue`** — Beginner-friendly tasks with clear guidance and mentorship
 - **`help-wanted`** — Medium-complexity tasks that need community help
-- **Roadmap items** — Check [GitHub Discussions](https://github.com/nirholas/swarming.world/discussions/categories/ideas) for bigger features
+- **Roadmap items** — Check [GitHub Discussions](https://github.com/nirholas/visualize-web3-realtime/discussions/categories/ideas) for bigger features
 
 ### High-Impact Areas
 
@@ -123,9 +123,9 @@ Not sure where to start? Here are some options:
 
 ```bash
 # Fork the repo on GitHub, then:
-git clone https://github.com/YOUR_USERNAME/swarming.world.git
-cd swarming.world
-git remote add upstream https://github.com/nirholas/swarming.world.git
+git clone https://github.com/YOUR_USERNAME/visualize-web3-realtime.git
+cd visualize-web3-realtime
+git remote add upstream https://github.com/nirholas/visualize-web3-realtime.git
 git checkout -b feat/my-feature
 ```
 
@@ -266,8 +266,8 @@ We value every contribution and make sure contributors are recognized:
 
 ## Getting Help
 
-- **Issues** — [Open an issue](https://github.com/nirholas/swarming.world/issues) for bugs or feature requests
-- **Discussions** — [Start a discussion](https://github.com/nirholas/swarming.world/discussions) for questions or ideas
+- **Issues** — [Open an issue](https://github.com/nirholas/visualize-web3-realtime/issues) for bugs or feature requests
+- **Discussions** — [Start a discussion](https://github.com/nirholas/visualize-web3-realtime/discussions) for questions or ideas
 - **Discord** — Join the community for real-time help
 
 We're happy to help! Don't hesitate to ask questions — there are no dumb questions.

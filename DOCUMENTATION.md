@@ -33,7 +33,7 @@
 
 ```
 Monorepo (Turborepo + npm workspaces)
-├── Root App (Next.js 14, App Router)          — Main web application
+├── Root App (Next.js 15, App Router)          — Main web application
 ├── packages/core                               — Shared types, simulation engine
 ├── packages/providers                          — Data source implementations
 ├── packages/executor                           — Agent execution backend (Node.js server)
@@ -53,8 +53,8 @@ Monorepo (Turborepo + npm workspaces)
 
 | Technology | Purpose |
 |---|---|
-| Next.js 14 (App Router) | Server-side rendering, routing, metadata |
-| React 18 | UI component framework |
+| Next.js 15 (App Router) | Server-side rendering, routing, metadata |
+| React 19 | UI component framework |
 | Three.js + @react-three/fiber | 3D WebGL rendering |
 | d3-force | Force-directed graph simulation physics |
 | framer-motion | UI animations |

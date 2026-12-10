@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Real-time Web3 + AI agent visualization built with Next.js 14, React Three Fiber, and D3-force. Monorepo with npm workspaces.
+Real-time Web3 + AI agent visualization built with Next.js 15, React Three Fiber, and D3-force. Monorepo with npm workspaces.
 
 ## Build & Run
 

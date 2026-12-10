@@ -1,7 +1,7 @@
 {
   "name": "swarming",
   "version": "0.1.0",
-  "description": "GPU-accelerated real-time 3D network visualization for any streaming data source. React + Three.js + D3-force. 5,000+ nodes at 60fps.",
+  "description": "Real-time 3D force-directed graph visualization for streaming data (Pump.fun, Ethereum, Base, Binance, AI agent runs). React, Three.js and d3-force monorepo with a Next.js app.",
   "keywords": [
     "data-visualization",
     "real-time",
@@ -16,9 +16,15 @@
     "d3-force",
     "3d-graph",
     "blockchain",
+    "solana",
+    "ethereum",
+    "ai-agents",
     "streaming-data"
   ],
-  "homepage": "https://swarming.dev",
+  "homepage": "https://swarming.world",
+  "bugs": {
+    "url": "https://github.com/nirholas/visualize-web3-realtime/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/nirholas/visualize-web3-realtime"

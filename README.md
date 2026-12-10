@@ -2,7 +2,11 @@
 [![GitHub stars](https://img.shields.io/github/stars/nirholas/visualize-web3-realtime?style=flat&logo=github)](https://github.com/nirholas/visualize-web3-realtime/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/visualize-web3-realtime?style=flat)](https://github.com/nirholas/visualize-web3-realtime/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/visualize-web3-realtime/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/visualize-web3-realtime/blob/HEAD/AGENTS.md)
 <!-- /three.ws:badges -->
 
-<p align="center">  
+# visualize-web3-realtime
+
+**visualize-web3-realtime** is a TypeScript monorepo that renders streaming data as a real-time 3D force-directed graph in the browser. It contains the **swarming** engine (React, Three.js, d3-force), a Next.js reference app, data providers for Pump.fun (Solana), Ethereum, Base and Binance, and a dashboard for visualizing AI agent orchestration. It is for developers who want to watch onchain activity, agent runs or any event stream as a live graph.
+
+<p align="center">
   <img src="docs/assets/svg/header-banner.svg" alt="swarming" width="800" />
 </p>
 
@@ -11,8 +15,8 @@
 </p>
 
 <p align="center">
-  <strong>5,000 nodes. 60fps. One draw call.</strong><br/>
-  <sub>GPU-accelerated force-directed graph engine for real-time data streams.<br/>Onchain transactions, AI agent orchestration, infrastructure telemetry — any event source, rendered as particles in 3D space.</sub>
+  <strong>GPU-instanced 3D graphs for live data streams.</strong><br/>
+  <sub>GPU-accelerated force-directed graph engine for real-time data streams.<br/>Onchain transactions, AI agent orchestration, infrastructure telemetry: any event source, rendered as particles in 3D space.</sub>
 </p>
 
 <p align="center">
@@ -20,10 +24,10 @@
 </p>
 
 <p align="center">
-  <sub>The hosted demo at swarming.dev is offline while hosting is being migrated. Run <code>npm run dev</code> from a clone for the full live experience.</sub>
+  <sub>The hosted demo at swarming.dev is offline while hosting is being migrated. <a href="https://swarming.world">swarming.world</a> is the documentation index. Run <code>npm run dev</code> from a clone for the full live experience.</sub>
 </p>
 
-> Conventional graph libraries render each node as an individual DOM element or canvas draw — $O(n)$ draw calls per frame. swarming uses GPU-instanced rendering: a single `InstancedMesh` call submits all node geometry in one batch, while a `SpatialHash` grid resolves proximity queries in $O(1)$ amortized time. The result is 5,000+ live-streaming nodes at 60fps in a standard browser, with force-directed physics running per-frame.
+> Conventional graph libraries render each node as an individual DOM element or canvas draw: $O(n)$ draw calls per frame. swarming uses GPU-instanced rendering: a single `InstancedMesh` call submits all node geometry in one batch, while a `SpatialHash` grid resolves proximity queries in $O(1)$ amortized time. The engine targets thousands of live-streaming nodes in a standard browser, with force-directed physics running per-frame. The `benchmarks/` suite measures it against other libraries on your own hardware (see [Performance](#performance)).
 
 <img src="docs/assets/svg/gradient-divider.svg" alt="" width="100%" />
 
@@ -35,9 +39,9 @@ cd visualize-web3-realtime
 npm install && npm run dev
 ```
 
-Open **http://localhost:3100** — live visualization starts immediately. No API keys needed for the default providers.
+Open **http://localhost:3100**: live visualization starts immediately. No API keys needed for the default providers.
 
-Or use the packages directly. They are npm **workspace** packages inside this repo and are not published to the public registry yet, so consume them from a clone rather than from `npm install`:
+Two packages are published on npm: [`@nirholas/swarming`](https://www.npmjs.com/package/@nirholas/swarming) (the script-tag and ES module bundle) and [`swarming-physics`](https://www.npmjs.com/package/swarming-physics) (the Rust/WASM simulation). The `@web3viz/*` and `@swarming/*` workspace packages and the scaffolders are not on the public registry, so consume those from a clone rather than from `npm install`:
 
 ```bash
 git clone https://github.com/nirholas/visualize-web3-realtime.git
@@ -60,19 +64,19 @@ node packages/create-swarming-app/dist/index.js my-viz       # React + swarming,
 node packages/create-swarming-plugin/dist/index.js my-plugin  # Plugin scaffold with hot reload
 ```
 
-Build the generators first with `npm run build -w create-swarming-app -w create-swarming-plugin`.
+The built generators are committed under each package's `dist/`. To rebuild them, run `npm run build -w create-swarming-app -w create-swarming-plugin`.
 
 ### What You Get
 
 ```
 localhost:3100/
-├── /world           Force-directed 3D graph — live Solana/ETH/Base streams, desktop shell, AI chat
-├── /agents          Agent orchestration graph — task DAGs, tool calls, reasoning traces
-├── /embed           Embeddable widget — iframe or <script> tag, URL-parameterized
+├── /world           Force-directed 3D graph: live Solana/ETH/Base streams, desktop shell, AI chat
+├── /agents          Agent orchestration graph: task DAGs, tool calls, reasoning traces
+├── /embed           Embeddable widget: iframe or <script> tag, URL-parameterized
 ├── /demos/*         6 simulation scenarios (GitHub activity, K8s pods, API traffic, agents, social, IoT)
-├── /playground      Live editor — modify graph parameters, observe results in real time
+├── /playground      Live editor: modify graph parameters, observe results in real time
 ├── /docs            Full reference documentation
-└── /plugins         Extensible plugin registry — data sources, renderers, themes
+└── /plugins         Extensible plugin registry: data sources, renderers, themes
 ```
 
 <br/>
@@ -87,7 +91,7 @@ localhost:3100/
 <tr>
 <td width="33%" align="center">
 <strong>GPU-instanced rendering</strong><br />
-<sub>Single draw call for 5,000 nodes via InstancedMesh. SpatialHash grid for O(1) proximity queries.</sub>
+<sub>One draw call per node type via InstancedMesh. SpatialHash grid for O(1) proximity queries.</sub>
 </td>
 <td width="33%" align="center">
 <strong>Streaming data providers</strong><br />
@@ -115,7 +119,7 @@ localhost:3100/
 <tr>
 <td width="33%" align="center">
 <strong>AI scene control</strong><br />
-<sub>Natural language graph manipulation via Claude Sonnet tool-use. 5 scene tools.</sub>
+<sub>Natural language graph manipulation via LLM tool-use (Groq or Claude Sonnet). 5 scene tools.</sub>
 </td>
 <td width="33%" align="center">
 <strong>Agent orchestration</strong><br />
@@ -123,7 +127,7 @@ localhost:3100/
 </td>
 <td width="33%" align="center">
 <strong>WASM Barnes-Hut</strong><br />
-<sub>Rust-compiled N-body simulation via WebAssembly. 3-5x throughput vs JavaScript d3-force.</sub>
+<sub>Rust-compiled Barnes-Hut N-body simulation via WebAssembly (`swarming-physics`).</sub>
 </td>
 </tr>
 <tr>
@@ -161,7 +165,7 @@ localhost:3100/
 
 ### AI Agent Detection
 
-The Agent provider detects activity from 15+ AI agent frameworks including Virtuals, ELIZA, AI16Z, DegeneAI, Olas, Fetch.ai, Singularity, and Ocean Protocol via keyword matching and cookie.fun API polling.
+The Agent provider flags agent activity by keyword matching (Virtuals, ELIZA, AI16Z, DegeneAI, Olas, Fetch.ai, Singularity and Ocean Protocol, plus generic terms such as agent, GPT and LLM) and by polling the cookie.fun rankings API.
 
 ### DeFi Protocol Tracking (via MCP)
 
@@ -178,8 +182,8 @@ TVL and metrics for Aave, Uniswap, Compound, MakerDAO, and Lido via DeFi Llama p
 | Route | Description |
 |---|---|
 | `/` | Scrollytelling home page with scroll-driven animations and dashboard mockups |
-| `/world` | **Main 3D visualization** — force graph, desktop shell, AI chat, timeline, provider management, onboarding |
-| `/agents` | **AI agent dashboard** — agent/task/tool graph, sidebar, live feed, task inspector, executor connection |
+| `/world` | **Main 3D visualization**: force graph, desktop shell, AI chat, timeline, provider management, onboarding |
+| `/agents` | **AI agent dashboard**: agent/task/tool graph, sidebar, live feed, task inspector, executor connection |
 | `/embed` | Embeddable widget with URL param customization (`?theme=`, `?bg=`, `?maxNodes=`, `?labels=`) |
 | `/landing` | Alternative marketing page with editorial engine and 3D Giza shader scene |
 
@@ -188,28 +192,28 @@ TVL and metrics for Aave, Uniswap, Compound, MakerDAO, and Lido via DeFi Llama p
 | Route | Description |
 |---|---|
 | `/blog` | 5 technical blog posts (viz engine, websocket-to-3d, comparisons, zero-dom, particles) |
-| `/docs/*` | Full documentation hub — Getting Started (3), Guide (17), API Reference (5), Examples (2), Community (4) |
-| `/playground` | Interactive code editor + live preview with 5 presets and URL-based sharing |
+| `/docs/*` | Documentation hub: getting started, guides, API reference, examples and community pages |
+| `/playground` | Interactive code editor + live preview with presets and URL-based sharing |
 | `/showcase` | Community gallery with category filtering, sorting, and search |
-| `/plugins` | Plugin directory — 6 built-in + 10 community plugins (sources, themes, renderers) |
-| `/benchmarks` | Performance comparison charts against 8 graph libraries |
+| `/plugins` | Plugin directory: built-in entries plus example community entries (sources, themes, renderers) |
+| `/benchmarks` | Performance comparison charts against other graph libraries |
 
 ### Demo Scenarios (6)
 
 | Route | Domain | Description |
 |---|---|---|
-| `/demos/github` | Developer Tools | Repository activity — pushes, PRs, issues, stars, forks |
-| `/demos/kubernetes` | Infrastructure | Pod lifecycle — running, pending, error, terminated |
+| `/demos/github` | Developer Tools | Repository activity: pushes, PRs, issues, stars, forks |
+| `/demos/kubernetes` | Infrastructure | Pod lifecycle: running, pending, error, terminated |
 | `/demos/api-traffic` | Infrastructure | HTTP request flow to endpoints, color-coded by status |
 | `/demos/ai-agents` | AI & ML | Multi-agent task orchestration (research, code, review, plan) |
-| `/demos/social` | Social & Media | Interaction graph — likes, reposts, follows, replies |
-| `/demos/iot` | Hardware & IoT | Sensor network — temperature, humidity, motion, pressure, light |
+| `/demos/social` | Social & Media | Interaction graph: likes, reposts, follows, replies |
+| `/demos/iot` | Hardware & IoT | Sensor network: temperature, humidity, motion, pressure, light |
 
 ### Tool Showcases (7)
 
 | Route | Description |
 |---|---|
-| `/tools/ai-office` | Procedural 3D autonomous AI agents — pure math, no imported assets |
+| `/tools/ai-office` | Procedural 3D autonomous AI agents: pure math, no imported assets |
 | `/tools/blockchain-viz` | Blockchain P2P network simulation with data packets |
 | `/tools/cosmograph` | GPU-accelerated WebGL graph via Apache Arrow & DuckDB |
 | `/tools/creative-coding` | WebGL shader playground inspired by Cables.gl and Nodes.io |
@@ -232,7 +236,7 @@ TVL and metrics for Aave, Uniswap, Compound, MakerDAO, and Lido via DeFi Llama p
 
 ## Architecture
 
-The system is organized as a data pipeline: event sources emit typed messages into a provider layer that buffers and merges them, then the rendering layer consumes the unified stream and updates GPU buffers directly — bypassing React's reconciliation cycle for graph mutations.
+The system is organized as a data pipeline: event sources emit typed messages into a provider layer that buffers and merges them, then the rendering layer consumes the unified stream and updates GPU buffers directly: bypassing React's reconciliation cycle for graph mutations.
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
@@ -245,8 +249,8 @@ The system is organized as a data pipeline: event sources emit typed messages in
 │         │                                                          │
 │         ▼                                                          │
 │  ┌──────────────────────────────────────────────────────────┐      │
-│  │  useProviders() — event buffering, merge, filtering      │      │
-│  │  BoundedMap/BoundedSet — LRU-evicting caches             │      │
+│  │  useProviders(): event buffering, merge, filtering      │      │
+│  │  BoundedMap/BoundedSet: LRU-evicting caches             │      │
 │  └──────────────┬───────────────────────────────────────────┘      │
 │                 │                                                   │
 │    ┌────────────┼────────────┬──────────────┐                      │
@@ -266,15 +270,15 @@ The system is organized as a data pipeline: event sources emit typed messages in
 
 | Layer | Package | Responsibility |
 |---|---|---|
-| **Core** | `@web3viz/core` | Types, ForceGraphSimulation engine, SpatialHash, 34 event categories, plugin system, theme system. Zero React deps. |
+| **Core** | `@web3viz/core` | Types, ForceGraphSimulation engine, SpatialHash, 29 event categories, plugin system, theme system. Zero React deps. |
 | **Providers** | `@web3viz/providers` | Data provider implementations, WebSocketManager (exponential backoff + heartbeat), BoundedMap/BoundedSet, validation |
 | **Rendering** | `@web3viz/react-graph` | ForceGraph React Three Fiber component, PostProcessing (bloom/DOF), SwarmingProvider context, WebGPU support |
-| **UI** | `@web3viz/ui` | Design system — tokens, ThemeProvider, primitives, composed components |
+| **UI** | `@web3viz/ui` | Design system: tokens, ThemeProvider, primitives, composed components |
 | **Utilities** | `@web3viz/utils` | WebGL snapshot capture, social sharing (X, LinkedIn), number formatting, share URLs |
-| **MCP** | `@web3viz/mcp` | MCP server — 4 AI-readable resources (protocol_stats, recent_trades, agent_activity, proof_status) |
-| **Application** | `app/` + `features/` | Next.js 14 pages, API routes, World visualization, Agents dashboard, Scrollytelling, Demos, Tools, Landing |
+| **MCP** | `@web3viz/mcp` | MCP server: 4 AI-readable resources (protocol_stats, recent_trades, agent_activity, proof_status) |
+| **Application** | `app/` + `features/` | Next.js pages, API routes, World visualization, Agents dashboard, Scrollytelling, Demos, Tools, Landing |
 
-### Event Categories (34 total)
+### Event Categories (29 total)
 
 | Source | Categories |
 |---|---|
@@ -293,7 +297,7 @@ The system is organized as a data pipeline: event sources emit typed messages in
 
 The `/world` page features a Windows 95-style desktop interface:
 
-- **8 window apps** — Filters, Live Feed, Stats, AI Chat, Share, Embed, Data Sources, Timeline
+- **8 window apps**: Filters, Live Feed, Stats, AI Chat, Share, Embed, Data Sources, Timeline
 - **Draggable/resizable windows** with title bar controls (minimize, maximize, close)
 - **Taskbar** with app icons, connection indicators, and system clock
 - **Start Menu** launcher with app grid
@@ -310,7 +314,7 @@ The `/world` page features a Windows 95-style desktop interface:
 
 ### World Chat
 
-AI assistant embedded in the visualization powered by Claude Sonnet with tool-use. 5 available tools:
+AI assistant embedded in the visualization. It uses Groq by default and falls back to Anthropic Claude Sonnet, both with tool-use. 5 available tools:
 
 | Tool | Description |
 |---|---|
@@ -386,10 +390,10 @@ import { SwarmingGraph } from '@swarming/svelte'
 
 **Vanilla JS / UMD bundle**
 
-There is no CDN build yet (the `swarming` package is unpublished). Build the UMD bundle from a clone with `npm run build -w swarming` and serve `packages/swarming/dist/swarming.umd.js` yourself:
+The `@nirholas/swarming` package on npm ships the UMD bundle, so a script tag is enough (to build it from a clone instead, run `npm run build -w @nirholas/swarming`):
 
 ```html
-<script src="/swarming.umd.js"></script>
+<script src="https://unpkg.com/@nirholas/swarming/dist/swarming.umd.js"></script>
 <div id="viz"></div>
 <script>
   Swarming.create('#viz', { source: 'wss://your-stream.com' })
@@ -412,12 +416,12 @@ import { SwarmingView } from '@swarming/react-native'
 
 | Package | Description |
 |---|---|
-| [`@web3viz/core`](packages/core/) | Types, ForceGraphSimulation engine, SpatialHash, 34 categories, plugin system, theme system. Zero React deps. |
+| [`@web3viz/core`](packages/core/) | Types, ForceGraphSimulation engine, SpatialHash, 29 categories, plugin system, theme system. Zero React deps. |
 | [`@web3viz/providers`](packages/providers/) | Data providers: PumpFun, Ethereum, Base, CEX Volume, Agent, Mock, Custom. WebSocketManager, BoundedMap/BoundedSet, validation. |
 | [`@web3viz/react-graph`](packages/react-graph/) | `<ForceGraph>` 3D component (React Three Fiber). PostProcessing, SwarmingProvider, WebGPU support. |
-| [`@web3viz/ui`](packages/ui/) | Design system — tokens, ThemeProvider, primitives, composed components. Dark/light themes. |
+| [`@web3viz/ui`](packages/ui/) | Design system: tokens, ThemeProvider, primitives, composed components. Dark/light themes. |
 | [`@web3viz/utils`](packages/utils/) | WebGL snapshots, share URLs, social sharing (X, LinkedIn), formatting helpers. |
-| [`@web3viz/mcp`](packages/mcp/) | MCP server — DeFi Llama, cookie.fun, proof registry, recent trades. 4 AI-readable resources. |
+| [`@web3viz/mcp`](packages/mcp/) | MCP server: DeFi Llama, cookie.fun, proof registry, recent trades. 4 AI-readable resources. |
 
 ### Framework Wrappers
 
@@ -428,17 +432,17 @@ import { SwarmingView } from '@swarming/react-native'
 | [`@swarming/vue`](packages/vue/) | Vue 3 wrapper. |
 | [`@swarming/svelte`](packages/svelte/) | Svelte wrapper. |
 | [`@swarming/react-native`](packages/react-native/) | React Native + Expo with GL renderer. |
-| [`swarming`](packages/swarming/) | CDN/UMD bundle — zero-build embed via `<script>` tag. |
+| [`@nirholas/swarming`](packages/swarming/) | CDN/UMD bundle, published on npm: zero-build embed via `<script>` tag. |
 
 ### Tooling & Infrastructure
 
 | Package | Description |
 |---|---|
-| [`swarming-physics`](packages/swarming-physics/) | Rust/WASM Barnes-Hut force simulation (3-5x faster than JS d3-force). |
+| [`swarming-physics`](packages/swarming-physics/) | Rust/WASM Barnes-Hut force simulation, published on npm. |
 | [`swarming-collab-server`](packages/swarming-collab-server/) | WebSocket relay for multiplayer collaboration (room-based broadcast). |
 | [`agent-bridge`](packages/agent-bridge/) | CLI to connect external AI agents (Claude Code, OpenClaw, Hermes) to visualization. |
-| [`@web3viz/executor`](packages/executor/) | Agent execution server — WebSocket + REST, Claude SDK, task queue, SQLite state. |
-| [`create-swarming-app`](packages/create-swarming-app/) | CLI scaffolder — `npx create-swarming-app`. |
+| [`@web3viz/executor`](packages/executor/) | Agent execution server: WebSocket + REST, Claude SDK, task queue, SQLite state. |
+| [`create-swarming-app`](packages/create-swarming-app/) | CLI scaffolder (run from a clone, not published). |
 | [`create-swarming-plugin`](packages/create-swarming-plugin/) | Plugin project scaffolder. |
 
 <img src="docs/assets/svg/gradient-divider.svg" alt="" width="100%" />
@@ -447,30 +451,33 @@ import { SwarmingView } from '@swarming/react-native'
 
 ## Performance
 
-<p align="center">
-  <img src="docs/assets/svg/performance-bar.svg" alt="60fps at 5000 nodes" width="600" />
-</p>
-
-Rendering uses `InstancedMesh` (single draw call per node type), `SpatialHash` grids for $O(1)$ amortized proximity lookups, and framerate-independent Verlet integration for deterministic physics regardless of display refresh rate.
+Rendering uses `InstancedMesh` (one draw call per node type), `SpatialHash` grids for $O(1)$ amortized proximity lookups, and framerate-independent Verlet integration so physics stays deterministic regardless of display refresh rate.
 
 | | swarming | d3-force (SVG) | sigma.js | cytoscape |
 |---|---|---|---|---|
-| **1,000 nodes** | 60 fps | 45 fps | 55 fps | 40 fps |
-| **5,000 nodes** | 60 fps | 12 fps | 30 fps | 8 fps |
-| **10,000 nodes** | 45 fps | 3 fps | 15 fps | crash |
 | **Rendering** | WebGL 3D (instanced) | SVG / Canvas | WebGL 2D | Canvas 2D |
 | **Streaming data** | Native provider system | Manual | Manual | Manual |
 | **Physics engine** | d3-force-3d + WASM Barnes-Hut | d3-force (JS) | Custom (JS) | Cola.js |
 
-### Per-Frame Budget (16.6ms at 60fps)
+No frame-rate figures are published here, because the repository does not commit benchmark results. Measure it on your own hardware with the reproducible suite in [`benchmarks/`](benchmarks/README.md), which drives swarming and seven other libraries through Playwright at 500 to 20,000 nodes:
 
-| Stage | Time | Technique |
-|---|---|---|
-| Geometry submission | ~2ms | `InstancedMesh` — 1 draw call for $n$ nodes, matrix updates via `Float32Array` |
-| Proximity resolution | ~1ms | `SpatialHash` grid queries + `BufferGeometry` line generation |
-| Force simulation | ~1ms | d3-force-3d tick with velocity damping ($\alpha$ decay) |
-| Post-processing | ~3ms | SMAA anti-aliasing + N8AO ambient occlusion + selective bloom (configurable) |
-| React reconciliation | ~1ms | Graph mutations bypass React state — direct buffer writes |
+```bash
+cd benchmarks
+npm install
+npx playwright install chromium
+npm run bench -- --lib swarming --nodes 5000
+npm run bench:report
+```
+
+### Where each frame goes
+
+| Stage | Technique |
+|---|---|
+| Geometry submission | `InstancedMesh`: one draw call for $n$ nodes, matrix updates via `Float32Array` |
+| Proximity resolution | `SpatialHash` grid queries + `BufferGeometry` line generation |
+| Force simulation | d3-force-3d tick with velocity damping ($\alpha$ decay) |
+| Post-processing | SMAA anti-aliasing + N8AO ambient occlusion + selective bloom (configurable) |
+| React reconciliation | Graph mutations bypass React state: direct buffer writes |
 
 <img src="docs/assets/svg/gradient-divider.svg" alt="" width="100%" />
 
@@ -551,18 +558,18 @@ Guide: [docs/PROVIDERS.md](docs/PROVIDERS.md)
 
 ## Environment Variables
 
-Copy `.env.example` to `.env.local`. The app works without any env vars — PumpFun data streams need no authentication.
+Copy `.env.example` to `.env.local`. The app works without any env vars: PumpFun data streams need no authentication.
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `GROQ_API_KEY` | No | — | Groq API key for `/world` AI chat (preferred, free tier) |
-| `ANTHROPIC_API_KEY` | No | — | Anthropic API key for `/world` AI chat (fallback) |
-| `API_SECRET` | No | — | API key for protected routes (/api/executor, /api/world-chat) |
-| `NEXT_PUBLIC_SOLANA_WS_URL` | No | — | Solana RPC WebSocket |
+| `GROQ_API_KEY` | No |: | Groq API key for `/world` AI chat (preferred, free tier) |
+| `ANTHROPIC_API_KEY` | No |: | Anthropic API key for `/world` AI chat (fallback) |
+| `API_SECRET` | No |: | API key for protected routes (/api/executor, /api/world-chat) |
+| `NEXT_PUBLIC_SOLANA_WS_URL` | No |: | Solana RPC WebSocket |
 | `NEXT_PUBLIC_ETH_WS_URL` | No | `wss://ethereum-rpc.publicnode.com` | Ethereum RPC WebSocket |
 | `NEXT_PUBLIC_BASE_WS_URL` | No | `wss://base-rpc.publicnode.com` | Base chain RPC WebSocket |
 | `NEXT_PUBLIC_SPERAXOS_WS_URL` | No | `wss://api.speraxos.io/agents/v1/stream` | Agent event WebSocket |
-| `NEXT_PUBLIC_SPERAXOS_API_KEY` | No | — | SperaxOS API key (mock mode if empty) |
+| `NEXT_PUBLIC_SPERAXOS_API_KEY` | No |: | SperaxOS API key (mock mode if empty) |
 | `NEXT_PUBLIC_AGENT_MOCK` | No | `true` | Use mock agent data |
 | `EXECUTOR_URL` | No | `http://localhost:8765` | Executor backend URL |
 | `EXECUTOR_PORT` | No | `8765` | Executor WebSocket server port |
@@ -581,7 +588,7 @@ Copy `.env.example` to `.env.local`. The app works without any env vars — Pump
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 14 (App Router), React 18 |
+| Framework | Next.js 15 (App Router), React 19 |
 | Language | TypeScript (strict mode) |
 | 3D Engine | Three.js + React Three Fiber + @react-three/drei |
 | Physics | d3-force-3d (CPU) + WASM Barnes-Hut (GPU, Rust) |
@@ -589,7 +596,7 @@ Copy `.env.example` to `.env.local`. The app works without any env vars — Pump
 | Animation | Framer Motion |
 | Styling | Tailwind CSS + CSS custom properties |
 | Typography | IBM Plex Mono (monospace) |
-| AI | Claude Sonnet (@anthropic-ai/sdk) with tool-use |
+| AI | Groq (default) and Claude Sonnet (@anthropic-ai/sdk) with tool-use |
 | MCP | Model Context Protocol server (DeFi Llama, cookie.fun, proofs) |
 | ZK Proofs | Giza LuminAIR (STARK verification) |
 | Code Editor | CodeMirror 6 (playground) |
@@ -597,7 +604,7 @@ Copy `.env.example` to `.env.local`. The app works without any env vars — Pump
 | Monorepo | npm workspaces + Turborepo |
 | CI/CD | GitHub Actions (lint, typecheck, build, test, coverage, bundle size) |
 | PWA | Web app manifest, app icons (192/512px) |
-| SEO | Sitemap (48+ routes), robots.txt, dynamic OG images, JSON-LD |
+| SEO | Sitemap, robots.txt, dynamic OG images, JSON-LD |
 
 <p align="center">
   <img src="docs/assets/svg/tech-stack.svg" alt="Tech stack" width="700" />
@@ -658,7 +665,7 @@ packages/
   ui/                         # Design system, tokens, components
   utils/                      # Snapshots, sharing, formatting
   mcp/                        # MCP server (DeFi Llama, cookie.fun, proofs)
-  executor/                   # Agent execution server (broken: missing ws dep)
+  executor/                   # Agent execution server
   engine/                     # Framework-agnostic simulation
   react/                      # React wrapper
   vue/                        # Vue 3 wrapper
@@ -671,17 +678,17 @@ packages/
   create-swarming-app/        # Project scaffolder
   create-swarming-plugin/     # Plugin scaffolder
 apps/
-  playground/                 # Standalone demo app (broken: broken import)
+  playground/                 # Standalone demo app
   mobile-demo/                # Expo React Native demo
 hooks/                        # useAgentEvents, useAgentProvider, useAgentKeyboardShortcuts
 public/
   .well-known/                # Web3 metadata (x402, nostr, DID, wallets, security.txt)
-  diagrams/                   # 18 SVG architecture diagrams
+  diagrams/                   # SVG architecture diagrams
 scripts/                      # capture-assets.ts, record-demo.sh, pre-commit hook
 benchmarks/                   # Performance benchmarking suite (Playwright + Chrome)
 docs/                         # Markdown documentation
-prompts/                      # 19 AI development prompts
-tasks/                        # 41 project task files
+prompts/                      # AI development prompts
+tasks/                        # Project task files
 ```
 
 <img src="docs/assets/svg/gradient-divider.svg" alt="" width="100%" />
@@ -727,23 +734,63 @@ tasks/                        # 41 project task files
 | Scenario | Recommended | Rationale |
 |----------|-------------|----------|
 | Real-time streaming data (WebSocket, SSE) | **Yes** | Provider layer handles connection lifecycle, backpressure, and event merging natively |
-| Graphs with 1,000–10,000+ nodes at 60fps | **Yes** | GPU-instanced rendering — $O(1)$ draw calls regardless of node count |
+| Graphs with thousands of nodes | **Yes** | GPU-instanced rendering keeps the draw-call count independent of node count |
 | AI agent orchestration visualization | **Yes** | Purpose-built task DAG renderer with tool call tracing and reasoning state |
 | Onchain activity across multiple L1/L2 chains | **Yes** | Pre-built providers for Solana, Ethereum, Base with automatic event categorization |
-| Static graphs under 100 nodes | **No** | D3, sigma.js, or vis.js are simpler — swarming's GPU pipeline is unnecessary overhead |
-| 2D flowcharts or directed diagrams | **No** | Use Mermaid, Graphviz, or ReactFlow — swarming is optimized for force-directed 3D |
-| Headless / server-side graph computation | **No** | Requires WebGL context — browser-only |
+| Static graphs under 100 nodes | **No** | D3, sigma.js, or vis.js are simpler: swarming's GPU pipeline is unnecessary overhead |
+| 2D flowcharts or directed diagrams | **No** | Use Mermaid, Graphviz, or ReactFlow: swarming is optimized for force-directed 3D |
+| Headless / server-side graph computation | **No** | Requires WebGL context: browser-only |
 | Mobile-first without WebGL | **Partial** | React Native wrapper available; WebGL support varies across mobile GPUs |
+
+## FAQ
+
+### What is visualize-web3-realtime?
+
+A TypeScript monorepo for drawing streaming data as a real-time 3D force-directed graph. It contains the swarming engine (React Three Fiber and d3-force-3d), a Next.js reference app, data providers, an AI agent dashboard at `/agents`, and an MCP server.
+
+### How do I run it locally?
+
+```bash
+git clone https://github.com/nirholas/visualize-web3-realtime.git
+cd visualize-web3-realtime
+npm install && npm run dev
+```
+
+Open `http://localhost:3100`. The default providers (Pump.fun, Binance, mock) need no API keys.
+
+### Which data sources does it support?
+
+Pump.fun on Solana, Ethereum and Base over RPC WebSocket, Binance spot trades and liquidations, AI agent detection with cookie.fun rankings, ERC-8004 events, and a mock provider for development. You can add any WebSocket, REST, SSE or callback source by implementing the `DataProvider` interface (see [Build Your Own Provider](#build-your-own-provider)).
+
+### Can I use it without a build step?
+
+Yes. `@nirholas/swarming` is published on npm and includes a UMD bundle that exposes `Swarming.create(selector, options)`. Load it from `https://unpkg.com/@nirholas/swarming/dist/swarming.umd.js`.
+
+### Is there a hosted demo?
+
+Not at the moment. The demo at swarming.dev is offline while hosting is being migrated, and [swarming.world](https://swarming.world) serves the documentation index. Run `npm run dev` from a clone for the full app.
+
+### How fast is it?
+
+The repository does not publish frame-rate numbers. It uses GPU instancing and a spatial hash, and ships a reproducible benchmark suite that compares it with seven other graph libraries. See [Performance](#performance).
+
+### Which AI model powers the `/world` chat?
+
+The chat route calls Groq (`llama-3.3-70b-versatile`) when `GROQ_API_KEY` is set and falls back to Anthropic (`claude-sonnet-4-6`) when only `ANTHROPIC_API_KEY` is set. It exposes 5 scene-control tools. See [AI Integration](#ai-integration).
+
+### What license is it under?
+
+All rights reserved. The [LICENSE](LICENSE) file grants no use, copying or redistribution rights without the copyright owner's written permission.
 
 ## Community
 
 swarming is open to contributions. Areas where contributions have the highest impact:
 
-- **New data providers** — Arbitrum, Polygon, Bitcoin Ordinals, or any non-blockchain event source
-- **GPU compute** — WebGPU compute shaders for force simulation, Web Worker offloading
-- **Framework bindings** — Vue, Svelte, React Native wrapper improvements
-- **Accessibility** — keyboard navigation, screen reader support, high-contrast themes
-- **Testing** — unit and integration tests for core simulation and provider modules
+- **New data providers**: Arbitrum, Polygon, Bitcoin Ordinals, or any non-blockchain event source
+- **GPU compute**: WebGPU compute shaders for force simulation, Web Worker offloading
+- **Framework bindings**: Vue, Svelte, React Native wrapper improvements
+- **Accessibility**: keyboard navigation, screen reader support, high-contrast themes
+- **Testing**: unit and integration tests for core simulation and provider modules
 
 The most valuable contribution is a **worked example**: run swarming on your own data, document the result, and open a pull request against [the repository](https://github.com/nirholas/visualize-web3-realtime). The hosted showcase gallery is offline while hosting is being migrated.
 
