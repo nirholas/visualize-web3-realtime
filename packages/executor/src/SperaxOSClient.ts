@@ -1,3 +1,5 @@
+import WebSocket from 'ws';
+
 import type { AgentIdentity, AgentTask, AgentEvent } from './types.js';
 import type { AgentSpawnConfig } from './types.js';
 
@@ -82,8 +84,11 @@ export class SperaxOSClient {
       return () => {};
     }
 
+    // The key travels in the Authorization header, like every other call in
+    // this client. A key in the URL would end up in proxy and access logs.
     const ws = new WebSocket(
-      `${this.baseUrl.replace(/^http/, 'ws')}/agents/v1/stream?agentId=${agentId}&apiKey=${this.apiKey}`,
+      `${this.baseUrl.replace(/^http/, 'ws')}/agents/v1/stream?agentId=${encodeURIComponent(agentId)}`,
+      { headers: { Authorization: `Bearer ${this.apiKey}` } },
     );
 
     ws.onmessage = (msg) => {
