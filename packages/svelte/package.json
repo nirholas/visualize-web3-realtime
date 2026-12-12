@@ -46,7 +46,7 @@
     "svelte": ">=4.0.0"
   },
   "devDependencies": {
-    "svelte": "^5.55.7",
+    "svelte": "^5.60.2",
     "tsup": "^9.0.0",
     "typescript": "^5.5.0"
   }
