@@ -33,6 +33,6 @@
     "@web3viz/tsconfig": "*",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.5.0"
+    "typescript": "^7.0.2"
   }
 }
