@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^20.14.0",
+    "@types/node": "^26.6.11",
     "tsup": "^9.0.0",
     "typescript": "^5.5.0"
   },
