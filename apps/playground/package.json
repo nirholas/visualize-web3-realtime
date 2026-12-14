@@ -17,7 +17,7 @@
     "@web3viz/react-graph": "*",
     "@web3viz/ui": "*",
     "@web3viz/utils": "*",
-    "framer-motion": "^11.0.0",
+    "framer-motion": "^15.0.2",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
