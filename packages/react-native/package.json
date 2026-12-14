@@ -44,7 +44,7 @@
     "@types/react": "^19.3.3",
     "@web3viz/tsconfig": "*",
     "react-native": "^0.89.0",
-    "react-native-gesture-handler": "^2.33.1",
+    "react-native-gesture-handler": "^3.5.1",
     "react-native-reanimated": "^4.8.1",
     "typescript": "^7.0.2"
   }
