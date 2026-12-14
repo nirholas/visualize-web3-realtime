@@ -42,12 +42,12 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "d3-force-3d": "^3.0.6",
-    "three": "^0.169.0"
+    "d3-force-3d": "^3.0.8",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/d3-force": "^3.0.10",
-    "@types/three": "^0.169.0",
+    "@types/three": "^0.187.0",
     "tsup": "^9.0.0",
     "typescript": "^5.5.0"
   }
