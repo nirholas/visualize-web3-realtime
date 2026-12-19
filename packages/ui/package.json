@@ -19,14 +19,14 @@
   },
   "dependencies": {
     "@web3viz/core": "*",
-    "framer-motion": "^15.0.2"
+    "framer-motion": "^15.0.3"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@web3viz/tsconfig": "*",
     "typescript": "^7.0.2"
