@@ -22,7 +22,7 @@
     "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@web3viz/tsconfig": "*",
     "typescript": "^7.0.2"
   }
