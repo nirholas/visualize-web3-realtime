@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@web3viz/core": "*",
-    "better-sqlite3": "^11.0.0",
+    "better-sqlite3": "^13.2.0",
     "ws": "^8.23.2"
   },
   "devDependencies": {
