@@ -43,7 +43,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "d3-force-3d": "^3.0.8"
+    "d3-force-3d": "^3.0.9"
   },
   "peerDependencies": {
     "@react-three/drei": ">=10.0.0",
@@ -60,14 +60,14 @@
     "@react-three/postprocessing": "^3.2.2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "@web3viz/core": "*",
     "@web3viz/react-graph": "*",
     "postprocessing": "^6.39.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "three": "^0.187.0",
+    "three": "^0.188.0",
     "tsup": "^9.0.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
